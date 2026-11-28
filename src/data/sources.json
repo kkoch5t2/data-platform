@@ -379,9 +379,9 @@
     "sendai_procurement": {
       "label": "仙台市 入札・契約結果 / 本庁契約課発注情報",
       "status": "ok",
-      "startedAt": "2026-11-28T13:21:49.890931+00:00",
-      "finishedAt": "2026-11-28T13:23:19.032559+00:00",
-      "durationSeconds": 89.14,
+      "startedAt": "2026-11-28T22:17:25.640615+00:00",
+      "finishedAt": "2026-11-28T22:19:35.063123+00:00",
+      "durationSeconds": 129.42,
       "metrics": {
         "records": 2023,
         "upserted": 2023,
