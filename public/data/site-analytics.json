@@ -1,13 +1,13 @@
 {
   "host": "datlume.com",
-  "generatedAt": "2026-12-02T22:20:49Z",
+  "generatedAt": "2026-12-02T23:44:47Z",
   "range": {
     "days": 7,
-    "start": "2026-11-25T22:20:49Z",
-    "end": "2026-12-02T22:20:49Z"
+    "start": "2026-11-25T23:44:47Z",
+    "end": "2026-12-02T23:44:47Z"
   },
-  "pageviews": 4387,
-  "visits": 783,
+  "pageviews": 4569,
+  "visits": 830,
   "topPages": [
     {
       "path": "/agriculture/",
@@ -16,63 +16,63 @@
     },
     {
       "path": "/transport/",
-      "pageviews": 1420,
-      "visits": 267
+      "pageviews": 1521,
+      "visits": 289
     },
     {
       "path": "/procurement/",
-      "pageviews": 457,
-      "visits": 47
+      "pageviews": 484,
+      "visits": 49
     },
     {
       "path": "/regional/weather/",
-      "pageviews": 288,
-      "visits": 54
+      "pageviews": 302,
+      "visits": 56
     },
     {
       "path": "/regional/stays/",
-      "pageviews": 253,
-      "visits": 85
+      "pageviews": 269,
+      "visits": 90
     },
     {
       "path": "/economy-prices/",
-      "pageviews": 75,
-      "visits": 16
+      "pageviews": 85,
+      "visits": 18
     },
     {
       "path": "/unlisted-companies/",
+      "pageviews": 55,
+      "visits": 55
+    },
+    {
+      "path": "/realestate/",
       "pageviews": 51,
       "visits": 51
     },
     {
-      "path": "/realestate/",
-      "pageviews": 49,
-      "visits": 49
-    },
-    {
       "path": "/topics/",
-      "pageviews": 44,
-      "visits": 44
+      "pageviews": 46,
+      "visits": 46
     },
     {
       "path": "/",
-      "pageviews": 41,
-      "visits": 41
+      "pageviews": 42,
+      "visits": 42
     },
     {
       "path": "/listed-companies/",
-      "pageviews": 34,
-      "visits": 33
+      "pageviews": 35,
+      "visits": 34
     },
     {
       "path": "/regional/",
-      "pageviews": 16,
-      "visits": 14
+      "pageviews": 18,
+      "visits": 16
     },
     {
       "path": "/regional/projections/",
-      "pageviews": 14,
-      "visits": 14
+      "pageviews": 16,
+      "visits": 16
     },
     {
       "path": "/listed-companies/compare/",
@@ -163,7 +163,7 @@
   "topReferrers": [
     {
       "host": "datlume.com",
-      "pageviews": 3604,
+      "pageviews": 3739,
       "visits": 0
     },
     {
@@ -183,11 +183,6 @@
     }
   ],
   "daily": [
-    {
-      "date": "2026-11-25",
-      "pageviews": 1,
-      "visits": 1
-    },
     {
       "date": "2026-11-26",
       "pageviews": 215,
@@ -220,8 +215,8 @@
     },
     {
       "date": "2026-12-02",
-      "pageviews": 196,
-      "visits": 50
+      "pageviews": 379,
+      "visits": 98
     }
   ],
   "history": [
@@ -472,8 +467,8 @@
     },
     {
       "date": "2026-12-02",
-      "pageviews": 196,
-      "visits": 50
+      "pageviews": 379,
+      "visits": 98
     }
   ],
   "measurement": "Cloudflare Web Analytics (RUM)",
