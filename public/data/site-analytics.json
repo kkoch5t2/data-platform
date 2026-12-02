@@ -1,78 +1,78 @@
 {
   "host": "datlume.com",
-  "generatedAt": "2026-12-01T22:07:09Z",
+  "generatedAt": "2026-12-02T22:20:49Z",
   "range": {
     "days": 7,
-    "start": "2026-11-24T22:07:09Z",
-    "end": "2026-12-01T22:07:09Z"
+    "start": "2026-11-25T22:20:49Z",
+    "end": "2026-12-02T22:20:49Z"
   },
-  "pageviews": 3947,
-  "visits": 740,
+  "pageviews": 4387,
+  "visits": 783,
   "topPages": [
     {
       "path": "/agriculture/",
-      "pageviews": 1374,
-      "visits": 36
+      "pageviews": 1603,
+      "visits": 42
     },
     {
       "path": "/transport/",
-      "pageviews": 1326,
-      "visits": 253
+      "pageviews": 1420,
+      "visits": 267
     },
     {
       "path": "/procurement/",
-      "pageviews": 415,
-      "visits": 48
+      "pageviews": 457,
+      "visits": 47
     },
     {
       "path": "/regional/weather/",
-      "pageviews": 262,
-      "visits": 49
+      "pageviews": 288,
+      "visits": 54
     },
     {
       "path": "/regional/stays/",
-      "pageviews": 235,
-      "visits": 81
+      "pageviews": 253,
+      "visits": 85
     },
     {
       "path": "/economy-prices/",
-      "pageviews": 65,
-      "visits": 14
-    },
-    {
-      "path": "/",
-      "pageviews": 46,
-      "visits": 46
+      "pageviews": 75,
+      "visits": 16
     },
     {
       "path": "/unlisted-companies/",
-      "pageviews": 46,
-      "visits": 46
+      "pageviews": 51,
+      "visits": 51
     },
     {
       "path": "/realestate/",
+      "pageviews": 49,
+      "visits": 49
+    },
+    {
+      "path": "/topics/",
       "pageviews": 44,
       "visits": 44
     },
     {
-      "path": "/topics/",
-      "pageviews": 40,
-      "visits": 40
+      "path": "/",
+      "pageviews": 41,
+      "visits": 41
     },
     {
       "path": "/listed-companies/",
-      "pageviews": 31,
-      "visits": 31
+      "pageviews": 34,
+      "visits": 33
     },
     {
       "path": "/regional/",
-      "pageviews": 12,
-      "visits": 12
+      "pageviews": 16,
+      "visits": 14
     },
     {
       "path": "/regional/projections/",
-      "pageviews": 12,
-      "visits": 12
+      "pageviews": 14,
+      "visits": 14
     },
     {
       "path": "/listed-companies/compare/",
@@ -90,47 +90,27 @@
       "visits": 6
     },
     {
+      "path": "/procurement/years/2026/",
+      "pageviews": 3,
+      "visits": 3
+    },
+    {
       "path": "/business-industry/prefectures/%E5%A5%88%E8%89%AF%E7%9C%8C/",
       "pageviews": 2,
       "visits": 2
     },
     {
-      "path": "/employment-economy/prefectures/%E5%A4%A7%E9%98%AA%E5%BA%9C/",
-      "pageviews": 2,
-      "visits": 2
-    },
-    {
-      "path": "/procurement/years/2026/",
-      "pageviews": 2,
-      "visits": 2
-    },
-    {
-      "path": "/procurement/years/2015/technologies/system-development/",
-      "pageviews": 1,
-      "visits": 1
-    },
-    {
-      "path": "/employment-economy/prefectures/%E6%BB%8B%E8%B3%80%E7%9C%8C/",
-      "pageviews": 1,
-      "visits": 1
-    },
-    {
-      "path": "/employment-economy/indicators/annual-pay/",
-      "pageviews": 1,
-      "visits": 0
-    },
-    {
-      "path": "/procurement/companies/",
-      "pageviews": 1,
-      "visits": 0
-    },
-    {
-      "path": "/economy-prices/prefectures/%E7%A6%8F%E5%B3%B6%E7%9C%8C/",
-      "pageviews": 1,
-      "visits": 1
-    },
-    {
       "path": "/about-data/",
+      "pageviews": 2,
+      "visits": 1
+    },
+    {
+      "path": "/employment-economy/indicators/employees/",
+      "pageviews": 1,
+      "visits": 0
+    },
+    {
+      "path": "/employment-economy/indicators/income-per-capita/",
       "pageviews": 1,
       "visits": 0
     },
@@ -140,12 +120,17 @@
       "visits": 1
     },
     {
-      "path": "/procurement/years/2026/markets/construction/",
+      "path": "/employment-economy/indicators/bonus/",
       "pageviews": 1,
-      "visits": 1
+      "visits": 0
     },
     {
-      "path": "/procurement/years/2025/markets/communications/",
+      "path": "/employment-economy/indicators/monthly-pay/",
+      "pageviews": 1,
+      "visits": 0
+    },
+    {
+      "path": "/economy-prices/prefectures/%E7%A6%8F%E5%B3%B6%E7%9C%8C/",
       "pageviews": 1,
       "visits": 1
     },
@@ -153,35 +138,55 @@
       "path": "/employment-economy/indicators/job-opening-ratio/",
       "pageviews": 1,
       "visits": 1
+    },
+    {
+      "path": "/procurement/companies/",
+      "pageviews": 1,
+      "visits": 0
+    },
+    {
+      "path": "/employment-economy/indicators/annual-pay/",
+      "pageviews": 1,
+      "visits": 0
+    },
+    {
+      "path": "/employment-economy/prefectures/%E5%A4%A7%E9%98%AA%E5%BA%9C/",
+      "pageviews": 1,
+      "visits": 1
+    },
+    {
+      "path": "/procurement/years/2015/technologies/system-development/",
+      "pageviews": 1,
+      "visits": 1
     }
   ],
   "topReferrers": [
     {
       "host": "datlume.com",
-      "pageviews": 3207,
+      "pageviews": 3604,
       "visits": 0
     },
     {
       "host": "www.bing.com",
-      "pageviews": 19,
-      "visits": 19
+      "pageviews": 17,
+      "visits": 17
     },
     {
-      "host": "search.yahoo.co.jp",
+      "host": "www.google.com",
+      "pageviews": 2,
+      "visits": 2
+    },
+    {
+      "host": "github.com",
       "pageviews": 1,
       "visits": 1
     }
   ],
   "daily": [
     {
-      "date": "2026-11-24",
-      "pageviews": 2,
-      "visits": 2
-    },
-    {
       "date": "2026-11-25",
-      "pageviews": 184,
-      "visits": 61
+      "pageviews": 1,
+      "visits": 1
     },
     {
       "date": "2026-11-26",
@@ -210,8 +215,13 @@
     },
     {
       "date": "2026-12-01",
-      "pageviews": 193,
-      "visits": 51
+      "pageviews": 622,
+      "visits": 106
+    },
+    {
+      "date": "2026-12-02",
+      "pageviews": 196,
+      "visits": 50
     }
   ],
   "history": [
@@ -457,8 +467,13 @@
     },
     {
       "date": "2026-12-01",
-      "pageviews": 193,
-      "visits": 51
+      "pageviews": 622,
+      "visits": 106
+    },
+    {
+      "date": "2026-12-02",
+      "pageviews": 196,
+      "visits": 50
     }
   ],
   "measurement": "Cloudflare Web Analytics (RUM)",
