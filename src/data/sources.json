@@ -169,9 +169,9 @@
     "yokohama_procurement": {
       "label": "横浜市 入札公告・契約結果",
       "status": "ok",
-      "startedAt": "2026-12-04T21:18:23.126044+00:00",
-      "finishedAt": "2026-12-04T21:44:20.460508+00:00",
-      "durationSeconds": 1557.33,
+      "startedAt": "2026-12-05T21:18:37.529609+00:00",
+      "finishedAt": "2026-12-05T22:02:38.431447+00:00",
+      "durationSeconds": 2640.9,
       "metrics": {
         "records": 4799,
         "added": 0,
@@ -179,8 +179,8 @@
         "bulletins": 49,
         "years": 1,
         "resultRows": 4217,
-        "resultAdded": 10,
-        "resultUpdated": 4207,
+        "resultAdded": 0,
+        "resultUpdated": 4217,
         "resultAmounts": 4217,
         "resultPages": 89,
         "resultNoAward": 221
@@ -204,9 +204,9 @@
     "sapporo_procurement": {
       "label": "札幌市 入札等結果一覧",
       "status": "ok",
-      "startedAt": "2026-12-04T21:44:20.801886+00:00",
-      "finishedAt": "2026-12-04T21:45:45.606510+00:00",
-      "durationSeconds": 84.8,
+      "startedAt": "2026-12-05T22:02:38.750599+00:00",
+      "finishedAt": "2026-12-05T22:04:03.525089+00:00",
+      "durationSeconds": 84.77,
       "metrics": {
         "records": 856,
         "upserted": 850,
@@ -219,9 +219,9 @@
     "fukuoka_procurement": {
       "label": "福岡市 財政局契約課 入札結果",
       "status": "ok",
-      "startedAt": "2026-12-04T21:47:11.009949+00:00",
-      "finishedAt": "2026-12-04T21:48:24.542086+00:00",
-      "durationSeconds": 73.53,
+      "startedAt": "2026-12-05T22:05:29.784210+00:00",
+      "finishedAt": "2026-12-05T22:06:52.611149+00:00",
+      "durationSeconds": 82.83,
       "metrics": {
         "records": 3841,
         "upserted": 3841,
@@ -229,46 +229,46 @@
         "startYear": 2026,
         "endYear": 2026
       },
-      "previousRecordCount": 3825
+      "previousRecordCount": 3841
     },
     "kobe_procurement": {
       "label": "神戸市 入札結果",
       "status": "ok",
-      "startedAt": "2026-12-04T21:45:45.781610+00:00",
-      "finishedAt": "2026-12-04T21:47:10.861813+00:00",
-      "durationSeconds": 85.08,
+      "startedAt": "2026-12-05T22:04:03.708973+00:00",
+      "finishedAt": "2026-12-05T22:05:29.632306+00:00",
+      "durationSeconds": 85.92,
       "metrics": {
         "records": 1784,
         "upserted": 1784,
-        "detailsFetched": 7,
+        "detailsFetched": 0,
         "years": 1,
         "startYear": 2026,
         "endYear": 2026
       },
-      "previousRecordCount": 1777
+      "previousRecordCount": 1784
     },
     "chiba_procurement": {
       "label": "千葉市 入札（見積）結果",
       "status": "ok",
-      "startedAt": "2026-12-04T21:48:24.684091+00:00",
-      "finishedAt": "2026-12-04T21:49:34.409211+00:00",
-      "durationSeconds": 69.73,
+      "startedAt": "2026-12-05T22:06:52.762835+00:00",
+      "finishedAt": "2026-12-05T22:08:09.737036+00:00",
+      "durationSeconds": 76.97,
       "metrics": {
-        "records": 521,
-        "upserted": 521,
+        "records": 522,
+        "upserted": 522,
         "pages": 45,
         "duplicatesRemoved": 9,
         "startDate": "2023-10-19",
         "endDate": "2026-12-03"
       },
-      "previousRecordCount": 519
+      "previousRecordCount": 521
     },
     "kyoto_procurement": {
       "label": "京都市 電子入札執行結果",
       "status": "ok",
-      "startedAt": "2026-12-04T21:49:34.552074+00:00",
-      "finishedAt": "2026-12-04T21:50:51.174493+00:00",
-      "durationSeconds": 76.62,
+      "startedAt": "2026-12-05T22:08:09.878215+00:00",
+      "finishedAt": "2026-12-05T22:09:41.358951+00:00",
+      "durationSeconds": 91.48,
       "metrics": {
         "records": 1833,
         "upserted": 1833,
@@ -277,7 +277,7 @@
         "startDate": "2026-01-06",
         "endDate": "2026-12-03"
       },
-      "previousRecordCount": 1829
+      "previousRecordCount": 1833
     },
     "social_population": {
       "label": "e-Stat 統計ダッシュボード（社会・人口統計体系）",
@@ -341,9 +341,9 @@
     "geps_awards": {
       "label": "調達ポータル 落札実績オープンデータ",
       "status": "ok",
-      "startedAt": "2026-12-04T21:15:15.965245+00:00",
-      "finishedAt": "2026-12-04T21:16:12.724731+00:00",
-      "durationSeconds": 56.76,
+      "startedAt": "2026-12-05T21:15:21.766535+00:00",
+      "finishedAt": "2026-12-05T21:16:19.215591+00:00",
+      "durationSeconds": 57.45,
       "metrics": {
         "records": 317456,
         "fetched": 52319,
@@ -357,9 +357,9 @@
     "kawasaki_procurement": {
       "label": "川崎市 入札情報・落札結果",
       "status": "ok",
-      "startedAt": "2026-12-04T21:50:51.329370+00:00",
-      "finishedAt": "2026-12-04T21:52:09.450962+00:00",
-      "durationSeconds": 78.12,
+      "startedAt": "2026-12-05T22:09:41.514053+00:00",
+      "finishedAt": "2026-12-05T22:10:54.747962+00:00",
+      "durationSeconds": 73.23,
       "metrics": {
         "records": 285,
         "upserted": 285,
@@ -374,14 +374,14 @@
         "startYear": 2026,
         "endYear": 2026
       },
-      "previousRecordCount": 281
+      "previousRecordCount": 285
     },
     "sendai_procurement": {
       "label": "仙台市 入札・契約結果 / 本庁契約課発注情報",
       "status": "ok",
-      "startedAt": "2026-12-04T21:52:10.571287+00:00",
-      "finishedAt": "2026-12-04T21:54:16.514367+00:00",
-      "durationSeconds": 125.94,
+      "startedAt": "2026-12-05T22:10:55.193096+00:00",
+      "finishedAt": "2026-12-05T22:12:29.769064+00:00",
+      "durationSeconds": 94.58,
       "metrics": {
         "records": 2074,
         "upserted": 2074,
@@ -391,7 +391,7 @@
         "startYear": 2026,
         "endYear": 2026
       },
-      "previousRecordCount": 2073
+      "previousRecordCount": 2074
     },
     "wikipedia_topics": {
       "label": "Wikimedia Analytics API 日本語版Wikipedia Pageviews",
@@ -413,16 +413,16 @@
     "shokuba": {
       "label": "厚生労働省 しょくばらぼ",
       "status": "ok",
-      "startedAt": "2026-12-04T21:56:20.896757+00:00",
-      "finishedAt": "2026-12-04T21:56:47.715758+00:00",
-      "durationSeconds": 26.82,
+      "startedAt": "2026-12-05T22:14:44.464466+00:00",
+      "finishedAt": "2026-12-05T22:15:14.315184+00:00",
+      "durationSeconds": 29.85,
       "metrics": {
-        "records": 156716,
-        "usableCompanies": 23075,
-        "sourceDate": "2026-12-04",
-        "sha256": "ed99d04dadcbf45f7c19f7644fa52334f923fbc57922717ab10c260587d7b410"
+        "records": 156729,
+        "usableCompanies": 23076,
+        "sourceDate": "2026-12-05",
+        "sha256": "6543f1d05f7badaf898f7ed8c6c685a9fde80ab1e0494d6b2f0bb02d82b2285a"
       },
-      "previousRecordCount": 156704
+      "previousRecordCount": 156716
     },
     "ipss_population": {
       "label": "社人研 地域別将来推計人口（2023年推計）",
