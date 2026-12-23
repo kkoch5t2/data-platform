@@ -67,7 +67,7 @@ Claudeの定期タスクは開始が数分遅れることがある。利用枠�
 
 ## 4. 実行手順
 
-1. BMAXの `/home/kota/Sites/public-market-data` で実行する（`<mode>` は `light` か `full`）。
+1. BMAXの `$HOME/Sites/public-market-data` で実行する（`<mode>` は `light` か `full`）。
    ```bash
    git fetch -q origin main && git show origin/main:scripts/monitor-datlume.py | python3 - --root . --mode <mode>
    ```
@@ -112,6 +112,7 @@ Claudeの定期タスクは開始が数分遅れることがある。利用枠�
 |---|---|---|
 | 2026-12-24 01:43 | `monitor-datlume.py --mode full` をBMAXで手動実行 | 6項目すべて実行。日次停止と週次監査の未成功を検出 |
 | 2026-12-24 01:45 | 総合監視の定期タスクを手動起動（テスト） | BMAX接続、判定、前回との比較、Issue追記、スレッド報告まで実行。変化なし |
+| 2026-12-24 08:32 | 総合監視の定時起動（初回） | 10項目すべて実行。日次と週次の復旧を確認。JETRO全国・地方と仙台市の取得失敗が継続 |
 
 定期タスクとしての実行結果は、月次ログと #16 に記録する。
 
