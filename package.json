@@ -20,6 +20,7 @@
     "test:listed-master-refresh": "node scripts/run-python.cjs scripts/test-listed-master-refresh.py",
     "test:cloudflare-web-analytics": "node scripts/run-python.cjs scripts/test-cloudflare-web-analytics.py",
     "test:update-status": "node scripts/run-python.cjs scripts/test-update-status.py",
+    "test:monitor": "node scripts/run-python.cjs scripts/test-monitor-datlume.py",
     "health": "node scripts/run-python.cjs collector/check_health.py",
     "release:check": "npm audit --omit=dev && npm run health && npm run audit:data && npm run build && npm run audit:html",
     "e2e": "node scripts/e2e-smoke.cjs && node scripts/e2e-deep.cjs",

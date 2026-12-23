@@ -11,6 +11,7 @@
 - `03-detailed-design.md` — 詳細設計。主要モジュール、処理フロー、URL・shard・Function設計。
 - `04-data-design.md` — データ設計。ソース、Raw/Normalized/Public、会計・欠損・品質ルール。
 - `05-operations.md` — 運用設計。日次/月次/週次、バックアップ、デプロイ、障害時対応。
+- `operations/scheduled-tasks.md` — Claudeの定期監視タスク、実行手順、Issue連携。
 - `06-test-quality.md` — QA・テスト設計。監査、E2E、PC/モバイル、本番確認。
 - `07-monetization-adsense.md` — Google AdSense 導入・審査・広告配信方針。
 - `08-security.md` — シークレット、HTTPヘッダー、外部API、Git運用のセキュリティ設計。
