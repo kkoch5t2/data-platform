@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(npm ci)",
+      "Bash(npm audit --omit=dev)",
+      "Bash(npm run build)",
+      "Bash(npm run audit:data)",
+      "Bash(npm run audit:html)",
+      "Bash(npm run e2e)",
+      "Bash(npm run e2e:smoke)",
+      "Bash(npm run e2e:deep)",
+      "Bash(npm run release:check)"
+    ],
+    "ask": [
+      "Bash(bash deploy-datlume.sh)",
+      "Bash(./deploy-datlume.sh)",
+      "Bash(npx wrangler pages deploy *)",
+      "Bash(git push origin main *)",
+      "Bash(git push origin HEAD:refs/heads/main *)"
+    ],
+    "deny": [
+      "Read(~/.config/datlume/**)",
+      "Read(~/.datlume-cloudflare-token)",
+      "Read(~/.datlume-cloudflare-account-id)",
+      "Read(~/.ssh/**)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(npm audit fix --force *)"
+    ]
+  }
+}
