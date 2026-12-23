@@ -1,0 +1,42 @@
+# DATLUME の Claude Code 環境
+
+最終更新: 2026-12-24 / 追跡: #14
+
+## 構成
+| 種類 | 場所 | 内容 |
+|---|---|---|
+| 共通ルール | `AGENTS.md`（`CLAUDE.md`） | 目的、構成、守ること、完了条件、報告 |
+| 詳細ルール | `.claude/rules/` | issues-and-git、security（常時）、data-quality、frontend、operations（対象ファイルを扱うとき） |
+| サブエージェント | `.claude/agents/` | data-engineer、qa-engineer、security-engineer、frontend-engineer、data-analyst、devops-engineer |
+| 手順 | `.claude/skills/` | datasource-research、new-collector、data-audit、e2e、release-check、deploy-production、production-check、vuln-scan、github-issue、incident-response |
+| 権限 | `.claude/settings.json` | 秘密ファイルの読み取りと force push を拒否。`main` への push とデプロイは確認 |
+
+手順書: 開発 `docs/development/development-guide.md`、QA `docs/06`、デプロイ `docs/05` と deploy-production、障害 `docs/operations/incident-response.md`、セキュリティ `docs/08`。
+
+サブエージェントは担当ファイルを分けている。同じファイルに触る作業は並行させず、主担当のセッションが調整する。
+
+`.claude/settings.json` の allow は、そのフォルダを信頼した後に有効になる。権限ルールはコマンドの書き方を変えると一致しないため、境界の保証にはならない。
+
+## MCP
+リポジトリに `.mcp.json` は置かない（接続先URLと認証情報を公開リポジトリに書かないため）。接続は Claude のアカウント側のコネクタで管理する。一覧は `current-state.md`。
+
+## 運用の始め方
+1. このリポジトリで Claude Code を開く（運用作業は運用Ubuntuのコネクタを使う）
+2. 依頼は目的を伝えればよい。Claude は Issue を確認し、ルールと skills に従って進める
+3. 定期監視は `docs/operations/scheduled-tasks.md`
+4. 承認が必要なのは、削除・失効・停止・公開設定・DNS・課金など戻せない操作
+
+## 動作検証
+| 操作 | 結果 | 確認した内容 |
+|---|---|---|
+| リポジトリ読み取り・Git状態 | 成功 | クラウドと運用Ubuntu |
+| ファイル編集・commit・push | 成功 | PR #13 |
+| 単体テスト | 一部失敗 | `test_youtube_topics` 2件（#17） |
+| build | 成功 | クラウド。依存修正の前後で `dist/` 一致 |
+| Issue の参照・作成・更新 | 成功 | #14、#15、#17、#18 の作成 |
+| PR の作成・マージ | 成功 | PR #13 |
+| サブエージェントと skills の読み込み | 成功 | Claude Code 2.1.357 の初期化情報に6エージェントと10 skills |
+| サブエージェントの実行 | 未検証 | |
+| Cloudflare の状態確認 | 成功 | 運用Ubuntu経由の読み取り |
+| データ監査・E2E・デプロイ・本番確認 | 確認中 | 運用Ubuntuで日次更新を実行中 |
+| 他の3台への接続 | 失敗 | コネクタ接続不可 |

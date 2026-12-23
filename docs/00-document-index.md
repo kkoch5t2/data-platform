@@ -1,6 +1,6 @@
 # DATLUME 設計ドキュメント一覧
 
-最終更新: 2026-10-09
+最終更新: 2026-12-24
 
 このディレクトリは、DATLUME の要件・設計・データ・運用・品質・収益化・セキュリティを、実装と一緒に管理するための正式ドキュメント置き場です。
 コード変更時は、仕様に影響する場合は該当文書も同じコミットで更新してください。
@@ -19,6 +19,12 @@
 - `listed-companies-prd-notes.md` — 上場企業領域のPRD実装判断と会計ルール。
 
 - `public-transport-release-check.md` — 公共交通追加の検証結果と、本番環境で残る確認。
+
+## Claude Code での開発・運用
+- `../AGENTS.md`（`CLAUDE.md`）と `../.claude/` — 開発ルール、サブエージェント、手順（skills）
+- `development/development-guide.md` — 開発環境とテスト
+- `operations/incident-response.md` — 障害対応
+- `handover/current-state.md` / `migration-plan.md` / `claude-environment.md` — 移行記録
 
 ## 正式な参照順
 1. 実際の動作はソースコード・生成データが最終的な事実。
