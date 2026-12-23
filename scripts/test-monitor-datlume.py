@@ -62,6 +62,23 @@ class MonitorTests(unittest.TestCase):
             found = monitor.check_production(Path(directory), fetcher, pause=0)
         self.assertEqual(severities(found), {"production:/topics/": "critical", "production:release-id": "warning"})
 
+    def test_usage_sums_both_datasets_and_applies_thresholds(self):
+        def api(path, body):
+            return {"data": {"viewer": {"accounts": [{"d": [
+                {"dimensions": {"date": "2026-12-23"}, "sum": {"requests": 36000, "errors": 0}}]}]}}}
+
+        metrics = {}
+        found = monitor.check_usage(at("2026-12-24T08:30"), metrics, api)
+        self.assertEqual(metrics["cloudflareRequestsByUtcDate"]["2026-12-23"]["requests"], 72000)
+        self.assertEqual(severities(found), {"cloudflare:functions-usage": "warning"})
+        busy = {"2026-12-23": {"requests": 95000, "errors": 2000}}
+        self.assertEqual(severities(monitor.usage_findings(busy)),
+                         {"cloudflare:functions-usage": "critical", "cloudflare:functions-errors": "warning"})
+
+    def test_usage_query_errors_are_not_treated_as_zero(self):
+        with self.assertRaises(RuntimeError):
+            monitor.daily_requests(at("2026-12-24T08:30"), lambda path, body: {"errors": ["denied"]})
+
     def test_a_check_that_crashes_is_reported(self):
         def broken():
             raise RuntimeError("no gh")

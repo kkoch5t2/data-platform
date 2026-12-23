@@ -9,7 +9,7 @@ It can be piped from a ref that is newer than the checkout:
     git show origin/main:scripts/monitor-datlume.py | python3 - --root . --mode full
 """
 import argparse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import importlib.util
 import json
 from pathlib import Path
@@ -21,12 +21,19 @@ from zoneinfo import ZoneInfo
 
 JST = ZoneInfo("Asia/Tokyo")
 BASE_URL = "https://datlume.com"
-PAGES = ("/", "/topics/", "/procurement/", "/listed-companies/", "/unlisted-companies/")
+PAGES = ("/", "/topics/", "/procurement/", "/listed-companies/", "/listed-companies/7203/",
+         "/unlisted-companies/")
 FILES = ("/sitemap.xml", "/robots.txt")
 CRON_JOBS = ("daily-refresh.sh", "refresh-wikipedia-topics.sh", "weekly-audit.sh", "gsc-seo-report.py")
 MIN_FREE_GIB = 10  # scheduled-refresh.py refuses to run below this.
 WARN_FREE_GIB = 30
 ORDER = {"critical": 0, "warning": 1, "info": 2}
+CF_API = "https://api.cloudflare.com/client/v4"
+# Workers Free plan: Pages Functions and Workers share this many requests per UTC day, account wide.
+# https://developers.cloudflare.com/pages/functions/pricing/
+CF_DAILY_LIMIT = 100_000
+CF_WARN_RATIO, CF_CRITICAL_RATIO = 0.70, 0.90
+CF_DATASETS = ("pagesFunctionsInvocationsAdaptiveGroups", "workersInvocationsAdaptive")
 
 
 def finding(key, severity, title, detail=None):
@@ -175,7 +182,7 @@ def check_search_console(root):
     except ValueError:
         return [finding("seo:gsc", "warning", "Search Console check did not run", f"exit {result.returncode}")]
     found = []
-    if not data.get("ok") or data.get("errors") or data.get("pendingOver48h"):
+    if not data.get("ok") or data.get("errors") or data.get("warnings") or data.get("pendingOver48h"):
         found.append(finding("seo:gsc", "warning", "Search Console sitemap needs attention", data))
     return found
 
@@ -186,6 +193,87 @@ def check_ci(root):
     latest = json.loads(result.stdout)[0]
     if latest["status"] == "completed" and latest["conclusion"] != "success":
         return [finding("ci:main", "warning", "latest Build check on main failed", latest)]
+    return []
+
+
+def cloudflare(path, body=None):
+    """Call the Cloudflare API with the host's deploy token. The token is never printed."""
+    home = Path.home()
+    token = (home / ".datlume-cloudflare-token").read_text().strip()
+    account = (home / ".datlume-cloudflare-account-id").read_text().strip()
+    request = urllib.request.Request(
+        CF_API + path.format(account=account),
+        data=None if body is None else json.dumps(body(account)).encode(),
+        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json",
+                 "User-Agent": "datlume-monitor/1.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def daily_requests(now, api=cloudflare):
+    """Requests and errors per UTC date for yesterday and today, across the account."""
+    end = now.astimezone(timezone.utc).date()
+    start = end - timedelta(days=1)
+    totals = {day.isoformat(): {"requests": 0, "errors": 0} for day in (start, end)}
+    for dataset in CF_DATASETS:
+        query = ("query($a:string!,$s:Date!,$e:Date!){viewer{accounts(filter:{accountTag:$a}){d:" + dataset +
+                 "(limit:1000,filter:{date_geq:$s,date_leq:$e}){sum{requests errors} dimensions{date}}}}}")
+        reply = api("/graphql", lambda account: {"query": query, "variables": {
+            "a": account, "s": start.isoformat(), "e": end.isoformat()}})
+        if reply.get("errors"):
+            raise RuntimeError(f"{dataset}: {reply['errors']}")
+        for row in reply["data"]["viewer"]["accounts"][0]["d"]:
+            for name in ("requests", "errors"):
+                totals[row["dimensions"]["date"]][name] += row["sum"][name]
+    return totals
+
+
+def usage_findings(totals):
+    found = []
+    peak = max(totals, key=lambda day: totals[day]["requests"])
+    ratio = totals[peak]["requests"] / CF_DAILY_LIMIT
+    if ratio >= CF_WARN_RATIO:
+        severity = "critical" if ratio >= CF_CRITICAL_RATIO else "warning"
+        found.append(finding("cloudflare:functions-usage", severity,
+                             f"Functions/Workers requests reached {ratio:.0%} of the free daily limit",
+                             {"utcDate": peak, **totals[peak]}))
+    for day, counts in totals.items():
+        if counts["requests"] and counts["errors"] / counts["requests"] > 0.01:
+            found.append(finding("cloudflare:functions-errors", "warning",
+                                 "more than 1% of Functions/Workers requests failed", {"utcDate": day, **counts}))
+            break
+    return found
+
+
+def check_usage(now, metrics, api=cloudflare):
+    metrics["cloudflareRequestsByUtcDate"] = totals = daily_requests(now, api)
+    return usage_findings(totals)
+
+
+def check_deployment(api=cloudflare):
+    latest = api("/accounts/{account}/pages/projects/datlume/deployments?env=production")["result"][0]
+    stage = latest["latest_stage"]
+    if stage["status"] == "failure":
+        return [finding("cloudflare:deployment", "critical", "latest production deployment failed",
+                        {"id": latest["short_id"], "createdOn": latest["created_on"], "stage": stage["name"]})]
+    return []
+
+
+def check_summaries(root):
+    """Company, financial record and detail shard counts against their baselines."""
+    result = run(["/usr/bin/python3", "scripts/check-monitor-summaries.py"], root)
+    data = json.loads(result.stdout)
+    if data["alerts"]:
+        return [finding("data:listed-counts", "critical", "listed company summary counts look wrong", data["alerts"])]
+    return []
+
+
+def check_watchdog(root):
+    timer = run(["systemctl", "is-active", "wifi-reconnect-watchdog.timer"], root).stdout.strip()
+    service = run(["systemctl", "is-failed", "wifi-reconnect-watchdog.service"], root).stdout.strip()
+    if timer != "active" or service == "failed":
+        return [finding("host:wifi-watchdog", "warning", "Wi-Fi reconnect watchdog is not healthy",
+                        {"timer": timer, "service": service})]
     return []
 
 
@@ -217,16 +305,21 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     now = datetime.now(JST)
+    metrics = {}
     checks = [("update-status", lambda: report_findings(load_report(root, now), now)),
               ("production", lambda: check_production(root)),
               ("host", lambda: check_host(root, now))]
     if args.mode == "full":
         checks += [("npm-audit", lambda: check_audit(root)),
                    ("search-console", lambda: check_search_console(root)),
-                   ("ci", lambda: check_ci(root))]
+                   ("ci", lambda: check_ci(root)),
+                   ("summary-counts", lambda: check_summaries(root)),
+                   ("cloudflare-usage", lambda: check_usage(now, metrics)),
+                   ("cloudflare-deployment", check_deployment),
+                   ("wifi-watchdog", lambda: check_watchdog(root))]
     found, ran = collect(checks)
     print(json.dumps({"checkedAt": now.isoformat(timespec="seconds"), "mode": args.mode, "ran": ran,
-                      "worst": found[0]["severity"] if found else "ok", "findings": found},
+                      "worst": found[0]["severity"] if found else "ok", "metrics": metrics, "findings": found},
                      ensure_ascii=False, separators=(",", ":")))
     return 0
 
