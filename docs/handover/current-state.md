@@ -17,7 +17,7 @@
 | 監査スクリプト3本（生成HTML、データ整合、e2e-deep） | 存在する |
 | 上場企業分析機能の「構想」 | 大部分が実装済み（下の表） |
 | Ubuntu の開発ディレクトリ | 運用機に存在し、`main` と一致 |
-| Windows の開発ディレクトリ | 未確認（Windows機に接続できていない） |
+| Windows の開発ディレクトリ | 未確認（Windows機は移行の対象外） |
 | GEPS の T2、灯油の内数などの品質上の注意 | 現行コードに反映されていることを確認（`import_geps.py`、`audit-data-integrity.py`） |
 
 ## 構成（確認）
@@ -52,10 +52,11 @@
 | 端末 | 状態 | 役割 |
 |---|---|---|
 | BMAX B4 Turbo（Ubuntu 24.04） | 接続成功 | 運用と開発の正本。cron が稼働。Node 22.23.5（定期ジョブ）、Python 3.12 |
-| CHUWI LarkBox X（Ubuntu） | 接続失敗（電源オフ） | 現在の役割は未確認 |
-| MINISFORUM NAB7（Windows） | 接続失敗 | 未確認 |
-| Dell Inspiron 5405（Windows） | 接続失敗 | 未確認 |
+| CHUWI LarkBox X（Ubuntu） | 調査時は電源オフ。電源投入後に接続成功 | DATLUME の checkout はない |
+| MINISFORUM NAB7（Windows） | 移行の対象外 | 運用に不要 |
+| Dell Inspiron 5405（Windows） | 移行の対象外 | 運用に不要 |
 
+- DATLUME の運用は BMAX だけで完結するため、Windows 2台は対象外にした（2026-12-24 所有者判断）。2台に未 push の作業があるかは確認していない
 - 運用Ubuntuの正本は `main` と一致し差分なし。過去の作業用 worktree が多数あり、1つに未コミット変更がある（保全し、触っていない）
 - cron: 日次（6〜13時・15〜23時と起動時）、トピック（14〜23時）、週次監査（03:30）、Search Console レポート（09:30）。同じ crontab に他プロジェクトもある
 - DATLUME データの定期バックアップは、SQLite の日次7世代以外は確認できていない
@@ -76,7 +77,7 @@
 | 接続 | Claude から | 書き込み | 用途 |
 |---|---|---|---|
 | 運用Ubuntu コネクタ | 利用可 | 可 | コマンド、ファイル、プロセス |
-| 他の3台のコネクタ | 接続失敗 | 未確認 | |
+| CHUWI コネクタ | 利用可（電源投入後） | 可 | DATLUME の運用では使わない |
 | GitHub | 利用可 | 可 | Issue、PR、マージ（リポジトリ設定と Secrets は不可） |
 | SwitchBot | 利用可 | 可 | Ubuntu 2台の電源 |
 | Cloudflare | コネクタなし | — | 運用Ubuntu経由の API で参照 |
