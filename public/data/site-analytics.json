@@ -1,58 +1,73 @@
 {
   "host": "datlume.com",
-  "generatedAt": "2026-12-23T17:15:31Z",
+  "generatedAt": "2026-12-23T21:55:12Z",
   "range": {
     "days": 7,
-    "start": "2026-12-16T17:15:31Z",
-    "end": "2026-12-23T17:15:31Z"
+    "start": "2026-12-16T21:55:12Z",
+    "end": "2026-12-23T21:55:12Z"
   },
-  "pageviews": 1282,
-  "visits": 374,
+  "pageviews": 1823,
+  "visits": 455,
   "topPages": [
     {
       "path": "/transport/",
-      "pageviews": 633,
-      "visits": 123
+      "pageviews": 742,
+      "visits": 142
     },
     {
       "path": "/procurement/",
-      "pageviews": 252,
-      "visits": 41
+      "pageviews": 336,
+      "visits": 47
+    },
+    {
+      "path": "/agriculture/",
+      "pageviews": 229,
+      "visits": 6
     },
     {
       "path": "/regional/stays/",
-      "pageviews": 132,
-      "visits": 44
+      "pageviews": 157,
+      "visits": 52
     },
     {
       "path": "/regional/weather/",
-      "pageviews": 107,
-      "visits": 17
+      "pageviews": 153,
+      "visits": 23
     },
     {
       "path": "/topics/",
-      "pageviews": 37,
-      "visits": 37
+      "pageviews": 42,
+      "visits": 42
     },
     {
       "path": "/unlisted-companies/",
-      "pageviews": 29,
-      "visits": 29
+      "pageviews": 36,
+      "visits": 36
     },
     {
       "path": "/",
-      "pageviews": 26,
-      "visits": 22
+      "pageviews": 31,
+      "visits": 27
     },
     {
       "path": "/listed-companies/",
-      "pageviews": 17,
-      "visits": 17
+      "pageviews": 21,
+      "visits": 21
     },
     {
       "path": "/realestate/",
-      "pageviews": 14,
-      "visits": 14
+      "pageviews": 21,
+      "visits": 21
+    },
+    {
+      "path": "/economy-prices/",
+      "pageviews": 12,
+      "visits": 4
+    },
+    {
+      "path": "/listed-companies/compare/",
+      "pageviews": 6,
+      "visits": 2
     },
     {
       "path": "/procurement/companies/",
@@ -60,9 +75,9 @@
       "visits": 1
     },
     {
-      "path": "/economy-prices/",
-      "pageviews": 2,
-      "visits": 2
+      "path": "/regional/projections/",
+      "pageviews": 3,
+      "visits": 3
     },
     {
       "path": "/procurement/years/2026/",
@@ -71,6 +86,11 @@
     },
     {
       "path": "/procurement/years/2026/technologies/system-development/",
+      "pageviews": 2,
+      "visits": 2
+    },
+    {
+      "path": "/regional/",
       "pageviews": 2,
       "visits": 2
     },
@@ -85,7 +105,7 @@
       "visits": 1
     },
     {
-      "path": "/economy-prices/indicators/overall/",
+      "path": "/business-industry/indicators/employees/",
       "pageviews": 1,
       "visits": 1
     },
@@ -95,7 +115,7 @@
       "visits": 1
     },
     {
-      "path": "/economy-prices/indicators/clothing/",
+      "path": "/economy-prices/indicators/overall/",
       "pageviews": 1,
       "visits": 1
     },
@@ -115,22 +135,12 @@
       "visits": 1
     },
     {
-      "path": "/economy-prices/indicators/housing/",
+      "path": "/economy-prices/indicators/clothing/",
       "pageviews": 1,
       "visits": 1
     },
     {
-      "path": "/business-industry/indicators/employees/",
-      "pageviews": 1,
-      "visits": 1
-    },
-    {
-      "path": "/business-industry/prefectures/%E7%A6%8F%E5%B2%A1%E7%9C%8C/",
-      "pageviews": 1,
-      "visits": 1
-    },
-    {
-      "path": "/about-data/",
+      "path": "/employment-economy/indicators/bonus/",
       "pageviews": 1,
       "visits": 1
     },
@@ -140,22 +150,12 @@
       "visits": 1
     },
     {
-      "path": "/economy-prices/prefectures/%E5%B2%90%E9%98%9C%E7%9C%8C/",
+      "path": "/economy-prices/indicators/housing/",
       "pageviews": 1,
       "visits": 1
     },
     {
-      "path": "/privacy/",
-      "pageviews": 1,
-      "visits": 1
-    },
-    {
-      "path": "/regional/stays",
-      "pageviews": 1,
-      "visits": 1
-    },
-    {
-      "path": "/economy-prices/prefectures/%E5%B2%A9%E6%89%8B%E7%9C%8C/",
+      "path": "/about-data/",
       "pageviews": 1,
       "visits": 1
     }
@@ -163,18 +163,23 @@
   "topReferrers": [
     {
       "host": "datlume.com",
-      "pageviews": 710,
+      "pageviews": 1368,
       "visits": 0
     },
     {
       "host": "www.bing.com",
-      "pageviews": 30,
-      "visits": 30
+      "pageviews": 7,
+      "visits": 7
     },
     {
       "host": "www.google.co.jp",
-      "pageviews": 10,
-      "visits": 10
+      "pageviews": 2,
+      "visits": 2
+    },
+    {
+      "host": "search.yahoo.co.jp",
+      "pageviews": 1,
+      "visits": 1
     }
   ],
   "daily": [
@@ -215,8 +220,8 @@
     },
     {
       "date": "2026-12-23",
-      "pageviews": 180,
-      "visits": 55
+      "pageviews": 721,
+      "visits": 136
     }
   ],
   "history": [
@@ -537,8 +542,8 @@
     },
     {
       "date": "2026-12-23",
-      "pageviews": 180,
-      "visits": 55
+      "pageviews": 721,
+      "visits": 136
     }
   ],
   "measurement": "Cloudflare Web Analytics (RUM)",
