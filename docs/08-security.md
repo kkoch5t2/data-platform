@@ -1,6 +1,6 @@
 # DATLUME セキュリティ設計書
 
-最終更新: 2026-09-27
+最終更新: 2026-12-24
 
 ## 1. 基本方針
 DATLUMEは公開データ中心のサイトだが、APIキー・Cloudflare認証情報・運用ファイルは公開情報ではない。
@@ -86,3 +86,9 @@ DATLUMEの独自ドメイン `datlume.com` では、2026-09-27時点で以下を
 - 公開ドキュメントのホームディレクトリは $HOME または ~ で表記し、個人のOSユーザー名を含む絶対パスを記録しない。
 - .env.*、OAuth credentials/token JSON、秘密鍵はGit管理対象外とする。値のない環境変数サンプルのみ公開可能。既に追跡済みのファイルは除外設定だけでは秘匿できない。
 - 過去履歴の個人情報を置換する場合は全公開ブランチとローカル作業領域を同期し、旧履歴の再pushを防ぐ。履歴修正でコミットIDは変わるが公開データやアプリケーションの内容は維持する。
+
+## 依存関係の監査と overrides（2026-12-24）
+
+`release:check` は `npm audit --omit=dev` が0件でなければ停止する。この停止条件は緩めない。
+astro が依存する svgo 4.1.0 は、脆弱性のある css-select 6 / css-what 7 / domutils 3 を指定しているため、`package.json` の `overrides` で修正版（css-select 7 / css-what 8 / domutils 4）に固定する（[#12](https://github.com/kkoch5t2/data-platform/issues/12)）。
+svgo または astro が修正版へ依存を更新したら `overrides` を削除する。更新時は `npm audit --omit=dev`、build、生成物の差分を確認する。
