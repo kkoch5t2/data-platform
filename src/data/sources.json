@@ -396,16 +396,16 @@
     "wikipedia_topics": {
       "label": "Wikimedia Analytics API 日本語版Wikipedia Pageviews",
       "status": "ok",
-      "startedAt": "2026-12-25T05:15:04.284494+00:00",
-      "finishedAt": "2026-12-25T05:15:36.288935+00:00",
-      "durationSeconds": 32.0,
+      "startedAt": "2026-12-26T05:15:04.524625+00:00",
+      "finishedAt": "2026-12-26T05:15:36.615728+00:00",
+      "durationSeconds": 32.09,
       "metrics": {
         "records": 100,
         "sourceArticles": 995,
         "windowDays": 14,
-        "latestDate": "2026-12-24",
-        "categories": 12,
-        "newsLinked": 11,
+        "latestDate": "2026-12-25",
+        "categories": 11,
+        "newsLinked": 12,
         "youtubeMatched": 8
       },
       "previousRecordCount": 100
