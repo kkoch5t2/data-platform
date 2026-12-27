@@ -4,19 +4,19 @@
     "jetro": {
       "label": "JETRO 政府公共調達データベース",
       "status": "ok",
-      "startedAt": "2026-12-27T03:15:16.162747+00:00",
-      "finishedAt": "2026-12-27T03:17:18.892644+00:00",
-      "durationSeconds": 122.73,
+      "startedAt": "2026-12-27T05:22:34.743750+00:00",
+      "finishedAt": "2026-12-27T05:24:32.902941+00:00",
+      "durationSeconds": 118.16,
       "metrics": {
-        "records": 862628,
-        "itRecords": 95857,
-        "awardRecords": 614731,
-        "companies": 48307,
-        "organizations": 267,
-        "fetched": 13117,
+        "records": 863872,
+        "itRecords": 96100,
+        "awardRecords": 618276,
+        "companies": 48769,
+        "organizations": 292,
+        "fetched": 7096,
         "enriched": 0
       },
-      "previousRecordCount": 847348
+      "previousRecordCount": 862628
     },
     "land_prices": {
       "label": "国土交通省 地価公示 / 都道府県地価調査",
@@ -34,15 +34,15 @@
     "jetro_local": {
       "label": "JETRO 地方政府公共調達データベース",
       "status": "ok",
-      "startedAt": "2026-12-27T03:17:20.378143+00:00",
-      "finishedAt": "2026-12-27T03:18:40.676739+00:00",
-      "durationSeconds": 80.3,
+      "startedAt": "2026-12-27T05:24:34.116934+00:00",
+      "finishedAt": "2026-12-27T05:25:54.195253+00:00",
+      "durationSeconds": 80.08,
       "metrics": {
         "records": 2257,
-        "fetched": 1244,
+        "fetched": 600,
         "totalRecords": 863872
       },
-      "previousRecordCount": 1013
+      "previousRecordCount": 2257
     },
     "regional_trends": {
       "label": "統計センター SSDSE-県別推移",
