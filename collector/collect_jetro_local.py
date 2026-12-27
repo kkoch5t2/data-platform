@@ -26,11 +26,12 @@ def main():
         init_db(conn)
         seed_from_json(conn)
         op, ref = make_local_opener()
+        since = jetro_list.gap_start(conn, 'jetro-local')
         saved = 0
         for page in range(max(0, args.pages)):
             data = fetch_local_page(op, ref, page * 30)
             saved += save_local_items(conn, data.get('items', []))
-        missing = jetro_list.unsaved(conn, load_local_list(op), 'jetro-local')
+        missing = jetro_list.unsaved(conn, load_local_list(op), 'jetro-local', since)
         saved += save_local_items(conn, missing)
         print(f'new_notices={len(missing)}', flush=True)
         summary = export_json(conn)

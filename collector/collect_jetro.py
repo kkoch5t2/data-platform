@@ -1657,8 +1657,9 @@ def main():
         if args.reclassify_existing:
             changed = reclassify_existing(conn)
             print(f'reclassified_existing={changed}', flush=True)
+        since = jetro_list.gap_start(conn, 'jetro')
         fetched,op=collect_pages(conn,args.pages)
-        missing = jetro_list.unsaved(conn, load_list(op, LIST_PATH, require_kind=True, source='jetro'), 'jetro')
+        missing = jetro_list.unsaved(conn, load_list(op, LIST_PATH, require_kind=True, source='jetro'), 'jetro', since)
         fetched += save_items(conn, missing)
         print(f'new_notices={len(missing)}', flush=True)
         if args.refresh_details:

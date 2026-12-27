@@ -63,6 +63,17 @@ class JetroListTest(unittest.TestCase):
             'jetro:1:2026100100000001', '2026-10-01', '入札公告 （物品・サービス一般）',
             'https://www.jetro.go.jp/gov_procurement/national/articles/1/2026100100000001.html'))
 
+    def test_gap_fill_starts_shortly_before_the_newest_stored_notice(self):
+        conn = sqlite3.connect(':memory:')
+        jetro.init_db(conn)
+        self.assertEqual(jetro_list.gap_start(conn, 'jetro'), '')
+        jetro.save_items(conn, self.items()[1:])  # only the 2026-10-01 notice is stored
+        since = jetro_list.gap_start(conn, 'jetro')
+        self.assertEqual(since, '2026-09-01')
+        older = dict(self.items()[0], xid='9', isoDate='2026-01-05')
+        self.assertEqual([i['xid'] for i in jetro_list.unsaved(conn, self.items() + [older], 'jetro', since)], ['2'])
+        self.assertEqual(jetro_list.gap_start(conn, 'jetro-local'), '')
+
     def test_local_rows_without_a_notice_type_are_accepted(self):
         data = payload([row('3', '79af3882804beb9c', '電気の供給', '20261224', kind='')])
         self.assertEqual(jetro_list.to_items(data, require_kind=False, today=TODAY)[0]['paKind'], '')

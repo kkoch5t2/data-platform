@@ -7,7 +7,7 @@ record IDs and stored definitions stay the same.
 """
 import json
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 REQUIRED_COLUMNS = ('xid', 'aid', 'title', 'date', 'agency', 'type')
@@ -15,6 +15,8 @@ REQUIRED_COLUMNS = ('xid', 'aid', 'title', 'date', 'agency', 'type')
 # published list has stopped moving.
 MAX_AGE_DAYS = 14
 MAX_UNRESOLVED_RATIO = 0.01
+# How far before the newest stored notice to look for rows that were never saved.
+LOOKBACK_DAYS = 30
 
 
 class ListFormatError(ValueError):
@@ -97,10 +99,18 @@ def select(items, params=None):
             and (not end or item['isoDate'] <= end)]
 
 
-def unsaved(conn, items, prefix):
-    """Items the database does not have yet, so a long outage is filled in
-    without relying on a remembered start date."""
+def gap_start(conn, prefix):
+    """First notice date worth checking for gaps. Call before saving anything."""
+    newest = conn.execute('SELECT MAX(notice_date) FROM procurements WHERE source_id LIKE ?',
+                          (prefix + ':%',)).fetchone()[0]
+    return (date.fromisoformat(newest) - timedelta(days=LOOKBACK_DAYS)).isoformat() if newest else ''
+
+
+def unsaved(conn, items, prefix, since=''):
+    """Items from ``since`` on that the database does not have yet, so an outage
+    is filled in without relying on a remembered start date. Older rows that
+    were never collected stay out: adding them is a separate coverage decision."""
     known = {row[0] for row in conn.execute(
         'SELECT source_id FROM procurements WHERE source_id LIKE ?', (prefix + ':%',))}
     return [item for item in items
-            if f"{prefix}:{int(item['xid'])}:{item['aid']}" not in known]
+            if item['isoDate'] >= since and f"{prefix}:{int(item['xid'])}:{item['aid']}" not in known]
