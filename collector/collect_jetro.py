@@ -6,9 +6,11 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 try:
+    from core import jetro_list
     from core.raw_store import save_json as save_raw_json
     from core.source_run import SourceRun
 except ModuleNotFoundError:
+    from collector.core import jetro_list
     from collector.core.raw_store import save_json as save_raw_json
     from collector.core.source_run import SourceRun
 
@@ -26,7 +28,6 @@ COMPANY_DETAIL_DIR = DASHBOARD_DIR / 'company-details'
 DASHBOARD_SHARD_ROWS = 20000
 BASE = 'https://www.jetro.go.jp'
 LIST_PATH = '/gov_procurement/national/list.html'
-API_PATH = '/view_interface.php?blockId=33235812'
 
 TAG_RULES = {
     '生成AI': ['生成ai', '生成ａｉ', 'llm', '大規模言語モデル', 'rag'],
@@ -888,19 +889,29 @@ def make_opener(params=None):
     referer = BASE + LIST_PATH + (('?' + qs) if qs else '')
     jar = http.cookiejar.CookieJar()
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    req = urllib.request.Request(referer, headers={'User-Agent':'Mozilla/5.0 PublicMarketData/0.3'})
-    with open_with_retry(op, req, timeout=30) as res: res.read()
     return op, referer
 
+_list_cache = {}
+
+def load_list(op, path, *, require_kind, source, save_raw=True):
+    """Download one list page per process and return its rows as items."""
+    if path not in _list_cache:
+        req = urllib.request.Request(BASE + path, headers={'User-Agent':'Mozilla/5.0 PublicMarketData/0.3'})
+        with open_with_retry(op, req, timeout=60) as res:
+            data = jetro_list.parse_embedded(res.read().decode('utf-8'))
+        items = jetro_list.to_items(data, require_kind=require_kind)
+        if save_raw:
+            save_raw_json(source, path, data)
+        _list_cache[path] = items
+    return _list_cache[path]
+
+def list_page(items, offset=0, params=None):
+    selected = jetro_list.select(items, params)
+    return {'items': selected[offset:offset + 30], 'pagination': {'total': len(selected)}}
+
 def fetch_page(op, referer, offset=0, params=None):
-    q = dict(params or {}); q['current'] = offset
-    url = BASE + API_PATH + '&' + urllib.parse.urlencode(q)
-    headers = {'User-Agent':'Mozilla/5.0 PublicMarketData/0.3','Referer':referer,
-      'Accept':'application/json, text/javascript, */*; q=0.01','X-Requested-With':'XMLHttpRequest'}
-    with open_with_retry(op, urllib.request.Request(url, headers=headers), timeout=30) as res:
-        data = json.loads(res.read().decode('utf-8'))
-    save_raw_json('jetro', json.dumps(q, ensure_ascii=False, sort_keys=True), data)
-    return data
+    return list_page(load_list(op, LIST_PATH, require_kind=True, source='jetro'), offset, params)
+
 def visible_text(raw_html):
     s = re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>', ' ', raw_html, flags=re.I)
     s = re.sub(r'<br\s*/?>|</(?:p|div|li|tr|h\d)>', '\n', s, flags=re.I)
@@ -1628,14 +1639,12 @@ def main():
     p.add_argument('--backfill-all-pages',type=int,default=0,help='全分野バックフィルの月あたり最大ページ数。0は全件')
     p.add_argument('--refresh-details',action='store_true')
     p.add_argument('--reclassify-existing',action='store_true',help='既存全件に最新分類ルールを再適用')
-    p.add_argument('--probe',action='store_true',help='一覧APIの応答のみ確認し、データは変更しない')
+    p.add_argument('--probe',action='store_true',help='一覧ページの取得と形式のみ確認し、データは変更しない')
     args=p.parse_args()
     if args.probe:
         try:
             op, ref = make_opener({})
-            page = fetch_page(op, ref, 0, {})
-            if not isinstance(page.get('items'), list) or not page['items']:
-                raise ValueError('JETRO national API returned no items')
+            load_list(op, LIST_PATH, require_kind=True, source='jetro', save_raw=False)
         except Exception as exc:
             print(f'JETRO national probe failed: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
             raise SystemExit(1)
@@ -1649,6 +1658,9 @@ def main():
             changed = reclassify_existing(conn)
             print(f'reclassified_existing={changed}', flush=True)
         fetched,op=collect_pages(conn,args.pages)
+        missing = jetro_list.unsaved(conn, load_list(op, LIST_PATH, require_kind=True, source='jetro'), 'jetro')
+        fetched += save_items(conn, missing)
+        print(f'new_notices={len(missing)}', flush=True)
         if args.refresh_details:
             conn.execute("UPDATE procurements SET detail_fetched=0 WHERE notice_type LIKE '%落札者等の公示%'"); conn.commit()
         if args.backfill_from and args.backfill_all_notices_monthly:
