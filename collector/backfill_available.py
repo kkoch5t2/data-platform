@@ -1,36 +1,27 @@
 #!/usr/bin/env python3
 import http.cookiejar, json, math, sqlite3, time
-import urllib.parse, urllib.request
+import urllib.request
 from datetime import datetime, timezone
 
 from collect_jetro import (
     BASE, DB_PATH, classify, clean, export_json, fetch_page,
-    init_db, make_opener, open_with_retry, parse_date,
+    init_db, list_page, load_list, make_opener, parse_date,
     reclassify_existing, save_items, seed_from_json, stable_id,
 )
 
 LOCAL_LIST_PATH = '/gov_procurement/local/list.html'
-LOCAL_API_PATH = '/view_interface.php?blockId=33686978'
 
 def make_local_opener():
     referer = BASE + LOCAL_LIST_PATH
     jar = http.cookiejar.CookieJar()
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    req = urllib.request.Request(referer, headers={'User-Agent':'Mozilla/5.0 PublicMarketData/0.3'})
-    with open_with_retry(op, req, timeout=30) as res:
-        res.read()
     return op, referer
+
+def load_local_list(op, save_raw=True):
+    return load_list(op, LOCAL_LIST_PATH, require_kind=False, source='jetro_local', save_raw=save_raw)
+
 def fetch_local_page(op, referer, offset=0):
-    q = {'current': offset}
-    url = BASE + LOCAL_API_PATH + '&' + urllib.parse.urlencode(q)
-    headers = {
-        'User-Agent':'Mozilla/5.0 PublicMarketData/0.3',
-        'Referer':referer,
-        'Accept':'application/json, text/javascript, */*; q=0.01',
-        'X-Requested-With':'XMLHttpRequest',
-    }
-    with open_with_retry(op, urllib.request.Request(url, headers=headers), timeout=30) as res:
-        return json.loads(res.read().decode('utf-8'))
+    return list_page(load_local_list(op), offset)
 
 def save_local_items(conn, items):
     now = datetime.now(timezone.utc).isoformat()

@@ -17,6 +17,10 @@ sys.path.insert(0, str(ROOT))
 from collector import collect_jetro as jetro
 
 _tls = threading.local()
+# JETRO's CDN answers 403 to every request, list pages included, once it has had
+# too many in a short time. Stop at once instead of retrying into the block.
+_blocked = threading.Event()
+BLOCKED = 'blocked by the publisher (HTTP 403)'
 
 def detail_client():
     if requests is not None:
@@ -28,8 +32,10 @@ def detail_client():
         _tls.opener = urllib.request.build_opener()
     return _tls.opener
 
-def fetch_one(row):
+def fetch_one(row, delay=0.0):
     source_id, title, source_url = row
+    if _blocked.wait(delay):
+        return source_id, None, BLOCKED
     try:
         client = detail_client()
         if requests is not None:
@@ -37,7 +43,10 @@ def fetch_one(row):
             for attempt in range(4):
                 try:
                     response = client.get(source_url, timeout=20)
-                    if response.status_code in (403, 429, 500, 502, 503, 504) and attempt < 3:
+                    if response.status_code == 403:
+                        _blocked.set()
+                        return source_id, None, BLOCKED
+                    if response.status_code in (429, 500, 502, 503, 504) and attempt < 3:
                         time.sleep(min(8, 2 ** (attempt + 1)))
                         continue
                     response.raise_for_status()
@@ -54,6 +63,9 @@ def fetch_one(row):
             return source_id, None, 'empty detail'
         return source_id, detail, None
     except Exception as exc:
+        if getattr(exc, 'code', None) == 403:
+            _blocked.set()
+            return source_id, None, BLOCKED
         return source_id, None, f'{type(exc).__name__}: {exc}'
 
 def apply_detail(conn, source_id, detail):
@@ -94,7 +106,8 @@ def select_rows(conn, retry_missing_amounts=False, limit=0, it_only=False, since
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--db', default=str(ROOT / 'data' / 'public_it.db'))
-    parser.add_argument('--workers', type=int, default=4, help='conservative default to avoid JETRO rate limiting')
+    parser.add_argument('--workers', type=int, default=1, help='parallel requests; keep low to avoid being blocked')
+    parser.add_argument('--delay', type=float, default=1.0, help='seconds each worker waits before a request')
     parser.add_argument('--limit', type=int, default=0, help='0 means all missing details')
     parser.add_argument('--retry-missing-amounts', action='store_true')
     parser.add_argument('--it-only', action='store_true', help='backfill only rows classified as IT')
@@ -117,7 +130,7 @@ def main():
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         for start in range(0, total, args.chunk_size):
             chunk = rows[start:start + args.chunk_size]
-            futures = {executor.submit(fetch_one, row): row[0] for row in chunk}
+            futures = {executor.submit(fetch_one, row, args.delay): row[0] for row in chunk}
             since_commit = 0
             for future in as_completed(futures):
                 source_id = futures[future]
@@ -146,6 +159,8 @@ def main():
                         flush=True,
                     )
             conn.commit()
+            if _blocked.is_set():
+                break
     conn.execute(
         'DELETE FROM companies WHERE company_id NOT IN '
         '(SELECT DISTINCT company_id FROM procurements WHERE company_id IS NOT NULL)'
@@ -156,6 +171,8 @@ def main():
         f'complete={done} amounts={amounts} errors={errors} elapsed={elapsed:.1f}s',
         flush=True,
     )
+    if _blocked.is_set():
+        raise SystemExit(f'stopped: {BLOCKED}. Wait before running again.')
 
 if __name__ == '__main__':
     main()
