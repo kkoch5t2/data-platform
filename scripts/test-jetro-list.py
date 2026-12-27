@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Offline tests for reading JETRO's embedded list data."""
+import importlib.util
 import io
 import json
 import sqlite3
 import sys
 import unittest
+import urllib.error
 from contextlib import redirect_stdout
 from datetime import date
 from pathlib import Path
@@ -111,6 +113,31 @@ class JetroListTest(unittest.TestCase):
                 redirect_stdout(io.StringIO()):
             jetro.main()
         save_raw.assert_not_called()
+
+    def test_award_backfill_stops_requesting_once_blocked(self):
+        spec = importlib.util.spec_from_file_location('backfill', ROOT / 'scripts/backfill-jetro-awards.py')
+        backfill = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(backfill)
+        calls = []
+
+        class Forbidden:
+            status_code = 403
+
+        class Client:
+            def get(self, url, timeout):
+                calls.append(url)
+                return Forbidden()
+
+        def forbidden(*args, **kwargs):
+            calls.append('fallback')
+            raise urllib.error.HTTPError('u', 403, 'Forbidden', {}, None)
+
+        with patch.object(backfill, 'detail_client', lambda: Client()), \
+                patch.object(backfill.jetro, 'fetch_detail', forbidden):
+            for number in ('1', '2', '3'):
+                self.assertEqual(backfill.fetch_one((number, 't', 'https://example.invalid/' + number))[2],
+                                 backfill.BLOCKED)
+        self.assertEqual(len(calls), 1)
 
 
 if __name__ == '__main__':
