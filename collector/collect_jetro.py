@@ -720,6 +720,19 @@ def classify(title):
                     is_it = True
                 break
 
+    # Recurring subjects that carry none of the market keywords. Applied only to
+    # otherwise unclassified titles, so existing classifications do not move.
+    if category == 'その他':
+        for fallback_category, pattern in (
+            ('法務・登記', r'法務局地図作成'),
+            ('施設管理・清掃', r'(?:除雪|排雪)'),
+            ('エネルギー・環境', r'(?:シカ|鹿|イノシシ|鳥獣|サル|クマ).{0,8}(?:捕獲|駆除)'),
+        ):
+            if re.search(pattern, raw, flags=re.I):
+                category = fallback_category
+                category_tags.append(fallback_category)
+                break
+
     if category == 'IT・デジタル':
         is_it = True
     if is_it and 'IT・デジタル' not in category_tags:
