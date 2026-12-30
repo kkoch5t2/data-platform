@@ -213,12 +213,13 @@ def parse_epi_frame(raw, fiscal_year, kind, label, undated=None):
         date_text = epi_cell(row, 2)
         m_date = re.search(r'(\d{4})/(\d{1,2})/(\d{1,2})', date_text)
         if not m_date:
-            # A listed case with no date, winner or amount has no result to publish.
-            # Anything else without a readable date stays uncounted so collection fails.
+            # Cancelled or failed bids (取止め・不調) are listed with no date, winner or
+            # amount. Anything else without a readable date stays uncounted so collection fails.
             amount = re.search(r'<td[^>]*class=["\'][^"\']*listCol7[^"\']*["\'][^>]*>([\s\S]*?)</td>', row, re.I)
-            money = re.search(r"sMoney\s*=\s*['\"]([^'\"]*)", amount.group(1), re.I) if amount else None
-            if (undated is not None and not date_text and epi_cell(row, 6) in {'', '-', '－', '―'}
-                    and not (money and money.group(1).strip()) and not (amount and text_only(amount.group(1)))):
+            cell = amount.group(1) if amount else ''
+            money = re.search(r"sMoney\s*=\s*['\"]([^'\"]*)", cell, re.I)
+            shown = clean(money.group(1)) if money else text_only(cell)
+            if undated is not None and not date_text and epi_cell(row, 6) in {'', '-', '－', '―'} and not re.search(r'\d', shown):
                 undated.add(m_id.group(1))
             continue
         result_date = f'{int(m_date.group(1)):04d}-{int(m_date.group(2)):02d}-{int(m_date.group(3)):02d}'

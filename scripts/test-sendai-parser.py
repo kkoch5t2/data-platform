@@ -27,7 +27,7 @@ class SendaiResultListTest(unittest.TestCase):
         self.assertEqual(undated, set())
 
     def test_case_without_result_is_counted_not_published(self):
-        self.assertEqual(self.parse(row('b')), ([], {'b'}))
+        self.assertEqual(self.parse(row('b', '&nbsp;', '-&nbsp;', '取止め・不調')), ([], {'b'}))
 
     def test_undated_award_is_not_excused(self):
         for raw in (row('c', winner='例示建設'), row('d', amount='1,000'), row('e', date='未定')):
