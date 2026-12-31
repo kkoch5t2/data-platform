@@ -458,6 +458,8 @@ async function checkProcurementOverview(page,label,failures) {
   const box=await chart.boundingBox();
   if(box){
     const m=Math.min(box.width,box.height);
+    // Clearing a filter that left no rows redraws the pie from nothing; let it finish.
+    await page.waitForTimeout(1200);
     await chart.click({position:{x:box.width/2+m*.27,y:box.height*.39}}).catch(()=>{});
     await page.waitForTimeout(250);
     const drillVisible=await page.locator('#drill-card').isVisible().catch(()=>false);
