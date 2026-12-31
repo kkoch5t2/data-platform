@@ -7,7 +7,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -15,12 +15,18 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from collector import check_health
 from collector.collect_fukuoka_procurement import parse_date
-from collector.collect_jetro import canonical_company_name, dashboard_award_criterion, dashboard_contract_method, extract_company_name, init_db, normalize_existing_company_names, stable_id
+from collector.collect_jetro import canonical_company_name, dashboard_award_criterion, dashboard_contract_method, extract_company_name, init_db, latest_published_year, normalize_existing_company_names, stable_id
 from collector.collect_sapporo_procurement import save
 
 
 @mock.patch.dict(check_health.os.environ, {'DATLUME_STALE_UPSTREAM_MARKER': ''})
 class ProcurementQualityTests(unittest.TestCase):
+    def test_dashboard_opens_on_the_latest_published_year(self):
+        rows = [[0, '', '20261228'], [0, '', '20270108'], [0, '', '']]
+        self.assertEqual(latest_published_year(rows, date(2027, 1, 1)), '2026')
+        self.assertEqual(latest_published_year(rows, date(2027, 1, 8)), '2027')
+        self.assertEqual(latest_published_year([], date(2027, 1, 1)), '')
+
     def test_calendar_dates_and_company_prefix(self):
         self.assertEqual(parse_date('2026/2/29'), '')
         self.assertEqual(parse_date('2024/2/29'), '2024-02-29')

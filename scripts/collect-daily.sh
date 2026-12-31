@@ -131,6 +131,10 @@ echo "Procurement catch-up window: $CATCHUP_FROM -> $TODAY"
 fiscal_year="$(date +%Y)"
 if (( 10#$(date +%m) < 4 )); then fiscal_year="$((10#$fiscal_year-1))"; fi
 previous_fiscal_year="$((10#$fiscal_year-1))"
+# City sites searched by calendar year still post late results after New Year, and
+# the new year starts empty, so keep the previous year through March.
+calendar_years="$(date +%Y)"
+if (( 10#$(date +%m) < 4 )); then calendar_years="$((10#$calendar_years-1))-$calendar_years"; fi
 
 CURRENT_STEP="procurement-collection"
 stale_upstream_sources=()
@@ -161,13 +165,13 @@ else
   record_upstream_failure jetro_local
   stale_upstream_sources+=(jetro_local)
 fi
-try_step "procurement-yokohama" python3 collector/collect_yokohama_procurement.py --years "$(date +%Y)"
+try_step "procurement-yokohama" python3 collector/collect_yokohama_procurement.py --years "$fiscal_year"
 try_step "procurement-sapporo" python3 collector/collect_sapporo_procurement.py --years "$fiscal_year"
-try_step "procurement-kobe" python3 collector/collect_kobe_procurement.py --years "$(date +%Y)" --workers 4
-try_step "procurement-fukuoka" python3 collector/collect_fukuoka_procurement.py --years "$(date +%Y)" --workers 4
+try_step "procurement-kobe" python3 collector/collect_kobe_procurement.py --years "$calendar_years" --workers 4
+try_step "procurement-fukuoka" python3 collector/collect_fukuoka_procurement.py --years "$calendar_years" --workers 4
 try_step "procurement-chiba" python3 collector/collect_chiba_procurement.py --years "$fiscal_year"
-try_step "procurement-kyoto" python3 collector/collect_kyoto_procurement.py --years "$(date +%Y)"
-try_step "procurement-kawasaki" python3 collector/collect_kawasaki_procurement.py --years "$(date +%Y)" --workers 6
+try_step "procurement-kyoto" python3 collector/collect_kyoto_procurement.py --years "$calendar_years"
+try_step "procurement-kawasaki" python3 collector/collect_kawasaki_procurement.py --years "$calendar_years" --workers 6
 # Sendai's public EPI endpoint occasionally accepts no TCP connections. Keep the
 # last verified rows and timestamp when its probe fails.
 if [[ -f "$STEP_DIR/procurement-sendai" ]]; then

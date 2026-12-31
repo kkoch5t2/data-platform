@@ -1340,6 +1340,16 @@ def prepare_canonical_procurements(conn):
     conn.execute('CREATE TEMP VIEW canonical_procurements AS SELECT * FROM procurements')
     return geps_max or ''
 
+def latest_published_year(rows, today):
+    """Year the dashboard opens on: the newest year with a record dated today or earlier.
+
+    Notices can carry future dates, so early January would otherwise open on a year
+    that holds only a few scheduled entries.
+    """
+    limit=today.strftime('%Y%m%d')
+    return max((str(row[2])[:4] for row in rows if row[2] and str(row[2])<=limit), default='')
+
+
 def export_json(conn):
     DATA_DIR.mkdir(parents=True,exist_ok=True)
     normalized_companies, normalized_winners = normalize_existing_company_names(conn)
@@ -1474,7 +1484,7 @@ def export_json(conn):
             shard_info.append({'name':name,'years':[year],'rows':len(shard)})
     dashboard_meta={'v':1,'a':agencies,'c':categories,'w':winners,'m':contract_methods,
       'am':award_methods,'t':tag_names,'shards':shard_names,'shardInfo':shard_info,'years':all_years,
-      'latestYear':all_years[0] if all_years else ''}
+      'latestYear':latest_published_year(dashboard_rows,datetime.now(ZoneInfo('Asia/Tokyo')).date())}
     DASHBOARD_META_PATH.write_text(json.dumps(dashboard_meta,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     if DASHBOARD_LEGACY_PATH.exists(): DASHBOARD_LEGACY_PATH.unlink()
     companies=[]
