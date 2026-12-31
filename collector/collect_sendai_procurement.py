@@ -203,7 +203,8 @@ def epi_cell(row, col):
     return text_only(re.sub(r'<script[\s\S]*?</script>', ' ', m.group(1), flags=re.I)) if m else ''
 
 
-def parse_epi_frame(raw, fiscal_year, kind, label):
+def parse_epi_frame(raw, fiscal_year, kind, label, undated=None):
+    """Result rows of one page. IDs of rows with no result yet go into `undated`."""
     out = []
     for row in re.findall(r'<tr\b[^>]*>[\s\S]*?</tr>', raw, re.I):
         m_id = re.search(r"doEdit030\(\s*['\"]([^'\"]+)", row, re.I)
@@ -212,6 +213,14 @@ def parse_epi_frame(raw, fiscal_year, kind, label):
         date_text = epi_cell(row, 2)
         m_date = re.search(r'(\d{4})/(\d{1,2})/(\d{1,2})', date_text)
         if not m_date:
+            # Cancelled or failed bids (取止め・不調) are listed with no date, winner or
+            # amount. Anything else without a readable date stays uncounted so collection fails.
+            amount = re.search(r'<td[^>]*class=["\'][^"\']*listCol7[^"\']*["\'][^>]*>([\s\S]*?)</td>', row, re.I)
+            cell = amount.group(1) if amount else ''
+            money = re.search(r"sMoney\s*=\s*['\"]([^'\"]*)", cell, re.I)
+            shown = clean(money.group(1)) if money else text_only(cell)
+            if undated is not None and not date_text and epi_cell(row, 6) in {'', '-', '－', '―'} and not re.search(r'\d', shown):
+                undated.add(m_id.group(1))
             continue
         result_date = f'{int(m_date.group(1)):04d}-{int(m_date.group(2)):02d}-{int(m_date.group(3)):02d}'
         title = epi_cell(row, 3)
@@ -244,15 +253,17 @@ def collect_epi_results(fiscal_year, kind):
     expected = int(m.group(1)) if m else 0
     pages = (expected + 99) // 100 if expected else 0
     items = []
+    undated = set()
     for page in range(1, pages + 1):
         if page > 1:
             epi_open(opener, search_url + '?' + urllib.parse.urlencode({'page': page}))
         frame = epi_open(opener, EPI_BASE + f'/koukai/do/{frame_prefix}401FrameShow')
-        items.extend(parse_epi_frame(frame, fiscal_year, kind, label))
+        items.extend(parse_epi_frame(frame, fiscal_year, kind, label, undated))
     uniq = {x['result_id']: x for x in items}
-    if len(uniq) != expected:
-        raise RuntimeError(f'Sendai EPI FY{fiscal_year} {label}: official={expected} parsed={len(uniq)}')
-    print(f'sendai EPI FY{fiscal_year} {label}: {len(uniq)}', flush=True)
+    undated -= set(uniq)
+    if len(uniq) + len(undated) != expected:
+        raise RuntimeError(f'Sendai EPI FY{fiscal_year} {label}: official={expected} parsed={len(uniq)} undated={len(undated)}')
+    print(f'sendai EPI FY{fiscal_year} {label}: {len(uniq)} (without a result yet: {len(undated)})', flush=True)
     return list(uniq.values())
 
 

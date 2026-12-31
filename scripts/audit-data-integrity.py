@@ -2,11 +2,12 @@
 import glob, json, math, os, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+from collector.core.business_days import expected_notice_date
 from collector.core.snapshot_date import snapshot_date
 from collector.collect_jetro import (DASHBOARD_AWARD_CRITERIA, DASHBOARD_CONTRACT_METHODS,
     canonical_company_name, dashboard_award_criterion, dashboard_contract_method, stable_id)
@@ -555,14 +556,10 @@ published_org_names={x.get('name') for x in org_master}
 ok(all(valid_agency_name(n) for n in published_org_names),'procurement organizations: invalid/placeholder organization name')
 ok(published_org_names==orgs,f'procurement organizations master mismatch: master={len(published_org_names)} referenced={len(orgs)}')
 
-# Procurement notices are normally sparse on weekends. Require freshness against
-# the most recent weekday rather than a strict one-calendar-day window.
-now_jst=datetime.now(ZoneInfo('Asia/Tokyo'))
-# Before the daytime refresh can finish, accept the latest completed weekday.
+# Procurement notices stop on weekends and government holidays. Require freshness
+# against the most recent business day rather than a strict one-calendar-day window.
 # Health status and source-specific freshness still run independently.
-expected=now_jst.date()-timedelta(days=2 if now_jst.hour<12 else 1)
-while expected.weekday()>=5:
-    expected-=timedelta(days=1)
+expected=expected_notice_date(datetime.now(ZoneInfo('Asia/Tokyo')))
 ok(last is not None and date.fromisoformat(last)>=expected,f'procurement not fresh: lastDate={last} expected>={expected}')
 
 print(f'data audit: {checks} checks, {len(errors)} failures')
