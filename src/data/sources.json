@@ -4,19 +4,19 @@
     "jetro": {
       "label": "JETRO 政府公共調達データベース",
       "status": "ok",
-      "startedAt": "2027-01-01T21:16:31.160977+00:00",
-      "finishedAt": "2027-01-01T21:17:54.158325+00:00",
-      "durationSeconds": 83.0,
+      "startedAt": "2027-01-01T23:16:30.589361+00:00",
+      "finishedAt": "2027-01-01T23:17:55.741292+00:00",
+      "durationSeconds": 85.15,
       "metrics": {
-        "records": 865513,
-        "itRecords": 96298,
-        "awardRecords": 619601,
+        "records": 865514,
+        "itRecords": 96299,
+        "awardRecords": 619602,
         "companies": 48811,
         "organizations": 293,
         "fetched": 600,
         "enriched": 0
       },
-      "previousRecordCount": 865202
+      "previousRecordCount": 865513
     },
     "land_prices": {
       "label": "国土交通省 地価公示 / 都道府県地価調査",
@@ -34,13 +34,13 @@
     "jetro_local": {
       "label": "JETRO 地方政府公共調達データベース",
       "status": "ok",
-      "startedAt": "2027-01-01T21:17:55.458458+00:00",
-      "finishedAt": "2027-01-01T21:19:18.131859+00:00",
-      "durationSeconds": 82.67,
+      "startedAt": "2027-01-01T23:17:56.675906+00:00",
+      "finishedAt": "2027-01-01T23:19:16.875400+00:00",
+      "durationSeconds": 80.2,
       "metrics": {
         "records": 2303,
         "fetched": 600,
-        "totalRecords": 865513
+        "totalRecords": 865514
       },
       "previousRecordCount": 2303
     },
@@ -169,9 +169,9 @@
     "yokohama_procurement": {
       "label": "横浜市 入札公告・契約結果",
       "status": "ok",
-      "startedAt": "2027-01-01T21:19:18.301772+00:00",
-      "finishedAt": "2027-01-01T22:26:59.670665+00:00",
-      "durationSeconds": 4061.37,
+      "startedAt": "2027-01-01T23:19:17.046599+00:00",
+      "finishedAt": "2027-01-01T23:32:08.447483+00:00",
+      "durationSeconds": 771.4,
       "metrics": {
         "records": 5012,
         "added": 0,
@@ -179,8 +179,8 @@
         "bulletins": 52,
         "years": 1,
         "resultRows": 4604,
-        "resultAdded": 1,
-        "resultUpdated": 4603,
+        "resultAdded": 0,
+        "resultUpdated": 4604,
         "resultAmounts": 4604,
         "resultPages": 97,
         "resultNoAward": 246
@@ -204,9 +204,9 @@
     "sapporo_procurement": {
       "label": "札幌市 入札等結果一覧",
       "status": "ok",
-      "startedAt": "2027-01-01T22:26:59.828793+00:00",
-      "finishedAt": "2027-01-01T22:28:20.867875+00:00",
-      "durationSeconds": 81.04,
+      "startedAt": "2027-01-01T23:32:08.601709+00:00",
+      "finishedAt": "2027-01-01T23:33:29.690832+00:00",
+      "durationSeconds": 81.09,
       "metrics": {
         "records": 921,
         "upserted": 915,
@@ -219,9 +219,9 @@
     "fukuoka_procurement": {
       "label": "福岡市 財政局契約課 入札結果",
       "status": "ok",
-      "startedAt": "2027-01-01T22:29:30.168785+00:00",
-      "finishedAt": "2027-01-01T22:30:56.043082+00:00",
-      "durationSeconds": 85.87,
+      "startedAt": "2027-01-01T23:34:40.044769+00:00",
+      "finishedAt": "2027-01-01T23:36:02.579787+00:00",
+      "durationSeconds": 82.54,
       "metrics": {
         "records": 4037,
         "upserted": 4037,
@@ -250,9 +250,9 @@
     "chiba_procurement": {
       "label": "千葉市 入札（見積）結果",
       "status": "ok",
-      "startedAt": "2027-01-01T22:30:56.194335+00:00",
-      "finishedAt": "2027-01-01T22:32:06.931545+00:00",
-      "durationSeconds": 70.74,
+      "startedAt": "2027-01-01T23:36:02.726220+00:00",
+      "finishedAt": "2027-01-01T23:37:18.344256+00:00",
+      "durationSeconds": 75.62,
       "metrics": {
         "records": 587,
         "upserted": 587,
@@ -266,9 +266,9 @@
     "kyoto_procurement": {
       "label": "京都市 電子入札執行結果",
       "status": "ok",
-      "startedAt": "2027-01-01T22:32:07.075154+00:00",
-      "finishedAt": "2027-01-01T22:33:20.943565+00:00",
-      "durationSeconds": 73.87,
+      "startedAt": "2027-01-01T23:37:18.494022+00:00",
+      "finishedAt": "2027-01-01T23:38:33.178562+00:00",
+      "durationSeconds": 74.68,
       "metrics": {
         "records": 2268,
         "upserted": 2268,
@@ -357,9 +357,9 @@
     "kawasaki_procurement": {
       "label": "川崎市 入札情報・落札結果",
       "status": "ok",
-      "startedAt": "2027-01-01T22:33:21.099556+00:00",
-      "finishedAt": "2027-01-01T22:34:49.554998+00:00",
-      "durationSeconds": 88.46,
+      "startedAt": "2027-01-01T23:38:33.417877+00:00",
+      "finishedAt": "2027-01-01T23:39:55.192543+00:00",
+      "durationSeconds": 81.77,
       "metrics": {
         "records": 304,
         "upserted": 304,
@@ -380,9 +380,9 @@
     "sendai_procurement": {
       "label": "仙台市 入札・契約結果 / 本庁契約課発注情報",
       "status": "ok",
-      "startedAt": "2027-01-01T22:34:50.309822+00:00",
-      "finishedAt": "2027-01-01T22:36:55.917295+00:00",
-      "durationSeconds": 125.61,
+      "startedAt": "2027-01-01T23:39:55.969898+00:00",
+      "finishedAt": "2027-01-01T23:41:25.990116+00:00",
+      "durationSeconds": 90.02,
       "metrics": {
         "records": 2281,
         "upserted": 2281,
@@ -414,9 +414,9 @@
     "shokuba": {
       "label": "厚生労働省 しょくばらぼ",
       "status": "ok",
-      "startedAt": "2027-01-01T22:38:56.862669+00:00",
-      "finishedAt": "2027-01-01T22:39:21.536437+00:00",
-      "durationSeconds": 24.67,
+      "startedAt": "2027-01-01T23:43:28.213445+00:00",
+      "finishedAt": "2027-01-01T23:43:53.527532+00:00",
+      "durationSeconds": 25.31,
       "metrics": {
         "records": 158436,
         "usableCompanies": 23353,
