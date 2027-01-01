@@ -4,16 +4,16 @@
     "jetro": {
       "label": "JETRO 政府公共調達データベース",
       "status": "ok",
-      "startedAt": "2026-12-31T11:24:18.375149+00:00",
-      "finishedAt": "2026-12-31T11:25:51.594833+00:00",
-      "durationSeconds": 93.22,
+      "startedAt": "2027-01-01T13:31:46.031529+00:00",
+      "finishedAt": "2027-01-01T13:33:08.556220+00:00",
+      "durationSeconds": 82.52,
       "metrics": {
-        "records": 865011,
-        "itRecords": 96274,
-        "awardRecords": 619114,
-        "companies": 48807,
+        "records": 865202,
+        "itRecords": 96278,
+        "awardRecords": 619305,
+        "companies": 48808,
         "organizations": 293,
-        "fetched": 2819,
+        "fetched": 600,
         "enriched": 0
       },
       "previousRecordCount": 865011
@@ -21,9 +21,9 @@
     "land_prices": {
       "label": "国土交通省 地価公示 / 都道府県地価調査",
       "status": "ok",
-      "startedAt": "2026-11-30T22:11:03.755430+00:00",
-      "finishedAt": "2026-11-30T22:11:24.615242+00:00",
-      "durationSeconds": 20.86,
+      "startedAt": "2027-01-01T14:01:44.284580+00:00",
+      "finishedAt": "2027-01-01T14:02:04.129998+00:00",
+      "durationSeconds": 19.85,
       "metrics": {
         "records": 25565,
         "surveyRecords": 21456,
@@ -34,21 +34,21 @@
     "jetro_local": {
       "label": "JETRO 地方政府公共調達データベース",
       "status": "ok",
-      "startedAt": "2026-12-31T11:25:52.371484+00:00",
-      "finishedAt": "2026-12-31T11:27:12.416466+00:00",
-      "durationSeconds": 80.04,
+      "startedAt": "2027-01-01T13:33:09.676513+00:00",
+      "finishedAt": "2027-01-01T13:34:30.094336+00:00",
+      "durationSeconds": 80.42,
       "metrics": {
         "records": 2303,
         "fetched": 600,
-        "totalRecords": 865011
+        "totalRecords": 865202
       },
       "previousRecordCount": 2303
     },
     "regional_trends": {
       "label": "統計センター SSDSE-県別推移",
       "status": "ok",
-      "startedAt": "2026-11-30T22:11:48.816027+00:00",
-      "finishedAt": "2026-11-30T22:11:48.972518+00:00",
+      "startedAt": "2027-01-01T14:02:24.168419+00:00",
+      "finishedAt": "2027-01-01T14:02:24.328439+00:00",
       "durationSeconds": 0.16,
       "metrics": {
         "records": 564,
@@ -60,9 +60,9 @@
     "employment_economy": {
       "label": "厚生労働省 賃金構造基本統計 / 統計センター SSDSE",
       "status": "ok",
-      "startedAt": "2026-11-30T22:11:50.766808+00:00",
-      "finishedAt": "2026-11-30T22:12:06.753558+00:00",
-      "durationSeconds": 15.99,
+      "startedAt": "2027-01-01T14:02:26.122423+00:00",
+      "finishedAt": "2027-01-01T14:02:49.963756+00:00",
+      "durationSeconds": 23.84,
       "metrics": {
         "records": 47,
         "prefectures": 47,
@@ -74,9 +74,9 @@
     "business_industry": {
       "label": "総務省統計局 令和6年経済センサス‐基礎調査（確報）",
       "status": "ok",
-      "startedAt": "2026-11-30T22:12:17.943972+00:00",
-      "finishedAt": "2026-11-30T22:12:29.029002+00:00",
-      "durationSeconds": 11.09,
+      "startedAt": "2027-01-01T14:03:03.337292+00:00",
+      "finishedAt": "2027-01-01T14:03:12.825906+00:00",
+      "durationSeconds": 9.49,
       "metrics": {
         "records": 47,
         "prefectures": 47,
@@ -89,9 +89,9 @@
     "economy_prices": {
       "label": "総務省統計局 小売物価統計調査（構造編）",
       "status": "ok",
-      "startedAt": "2026-11-30T22:12:31.949852+00:00",
-      "finishedAt": "2026-11-30T22:12:33.057954+00:00",
-      "durationSeconds": 1.11,
+      "startedAt": "2027-01-01T14:03:13.354566+00:00",
+      "finishedAt": "2027-01-01T14:03:13.887077+00:00",
+      "durationSeconds": 0.53,
       "metrics": {
         "records": 47,
         "year": 2025
@@ -101,9 +101,9 @@
     "energy": {
       "label": "e-Stat家計調査 / SSDSE / 小売物価統計 / 資源エネルギー庁",
       "status": "ok",
-      "startedAt": "2026-11-30T22:12:37.544501+00:00",
-      "finishedAt": "2026-11-30T22:12:42.041914+00:00",
-      "durationSeconds": 4.5,
+      "startedAt": "2027-01-01T14:03:18.253653+00:00",
+      "finishedAt": "2027-01-01T14:03:23.315783+00:00",
+      "durationSeconds": 5.06,
       "metrics": {
         "records": 47,
         "year": 2025
@@ -113,9 +113,9 @@
     "regional_migration": {
       "label": "総務省統計局 住民基本台帳人口移動報告",
       "status": "ok",
-      "startedAt": "2026-11-30T22:11:49.036070+00:00",
-      "finishedAt": "2026-11-30T22:11:50.699976+00:00",
-      "durationSeconds": 1.66,
+      "startedAt": "2027-01-01T14:02:24.391020+00:00",
+      "finishedAt": "2027-01-01T14:02:26.058402+00:00",
+      "durationSeconds": 1.67,
       "metrics": {
         "records": 3384,
         "prefectures": 47,
@@ -127,9 +127,9 @@
     "employment_wage_history": {
       "label": "厚生労働省 賃金構造基本統計 都道府県別時系列",
       "status": "ok",
-      "startedAt": "2026-11-30T22:12:06.826715+00:00",
-      "finishedAt": "2026-11-30T22:12:17.875336+00:00",
-      "durationSeconds": 11.05,
+      "startedAt": "2027-01-01T14:02:50.034677+00:00",
+      "finishedAt": "2027-01-01T14:03:03.267740+00:00",
+      "durationSeconds": 13.23,
       "metrics": {
         "records": 1175,
         "prefectures": 47,
@@ -141,9 +141,9 @@
     "business_industry_history": {
       "label": "SSDSE-E / 経済センサス産業構造時系列",
       "status": "ok",
-      "startedAt": "2026-11-30T22:12:29.089266+00:00",
-      "finishedAt": "2026-11-30T22:12:31.881089+00:00",
-      "durationSeconds": 2.79,
+      "startedAt": "2027-01-01T14:03:12.884619+00:00",
+      "finishedAt": "2027-01-01T14:03:13.289734+00:00",
+      "durationSeconds": 0.41,
       "metrics": {
         "records": 94,
         "prefectures": 47,
@@ -155,9 +155,9 @@
     "economy_prices_history": {
       "label": "総務省統計局 消費者物価地域差指数 時系列",
       "status": "ok",
-      "startedAt": "2026-11-30T22:12:33.120536+00:00",
-      "finishedAt": "2026-11-30T22:12:37.474485+00:00",
-      "durationSeconds": 4.35,
+      "startedAt": "2027-01-01T14:03:13.951231+00:00",
+      "finishedAt": "2027-01-01T14:03:18.188046+00:00",
+      "durationSeconds": 4.24,
       "metrics": {
         "records": 611,
         "prefectures": 47,
@@ -169,9 +169,9 @@
     "yokohama_procurement": {
       "label": "横浜市 入札公告・契約結果",
       "status": "ok",
-      "startedAt": "2026-12-31T11:27:12.577854+00:00",
-      "finishedAt": "2026-12-31T11:39:54.417295+00:00",
-      "durationSeconds": 761.84,
+      "startedAt": "2027-01-01T13:34:30.259049+00:00",
+      "finishedAt": "2027-01-01T13:47:56.765473+00:00",
+      "durationSeconds": 806.51,
       "metrics": {
         "records": 5012,
         "added": 0,
@@ -204,9 +204,9 @@
     "sapporo_procurement": {
       "label": "札幌市 入札等結果一覧",
       "status": "ok",
-      "startedAt": "2026-12-31T11:39:54.561343+00:00",
-      "finishedAt": "2026-12-31T11:41:15.306161+00:00",
-      "durationSeconds": 80.74,
+      "startedAt": "2027-01-01T13:47:56.913987+00:00",
+      "finishedAt": "2027-01-01T13:49:15.998710+00:00",
+      "durationSeconds": 79.08,
       "metrics": {
         "records": 921,
         "upserted": 915,
@@ -219,15 +219,15 @@
     "fukuoka_procurement": {
       "label": "福岡市 財政局契約課 入札結果",
       "status": "ok",
-      "startedAt": "2026-12-31T11:42:24.576843+00:00",
-      "finishedAt": "2026-12-31T11:43:40.736072+00:00",
-      "durationSeconds": 76.16,
+      "startedAt": "2027-01-01T13:50:27.254836+00:00",
+      "finishedAt": "2027-01-01T13:51:49.567779+00:00",
+      "durationSeconds": 82.31,
       "metrics": {
-        "records": 4034,
-        "upserted": 4034,
-        "years": 1,
+        "records": 4037,
+        "upserted": 4037,
+        "years": 2,
         "startYear": 2026,
-        "endYear": 2026
+        "endYear": 2027
       },
       "previousRecordCount": 4034
     },
@@ -250,13 +250,13 @@
     "chiba_procurement": {
       "label": "千葉市 入札（見積）結果",
       "status": "ok",
-      "startedAt": "2026-12-31T11:43:40.874967+00:00",
-      "finishedAt": "2026-12-31T11:44:53.073274+00:00",
-      "durationSeconds": 72.2,
+      "startedAt": "2027-01-01T13:51:49.710612+00:00",
+      "finishedAt": "2027-01-01T13:53:00.746443+00:00",
+      "durationSeconds": 71.04,
       "metrics": {
         "records": 587,
         "upserted": 587,
-        "pages": 45,
+        "pages": 50,
         "duplicatesRemoved": 9,
         "startDate": "2023-10-19",
         "endDate": "2026-12-24"
@@ -266,14 +266,14 @@
     "kyoto_procurement": {
       "label": "京都市 電子入札執行結果",
       "status": "ok",
-      "startedAt": "2026-12-31T11:44:53.212493+00:00",
-      "finishedAt": "2026-12-31T11:46:03.620636+00:00",
-      "durationSeconds": 70.41,
+      "startedAt": "2027-01-01T13:53:00.888073+00:00",
+      "finishedAt": "2027-01-01T13:54:31.406116+00:00",
+      "durationSeconds": 90.52,
       "metrics": {
-        "records": 1960,
-        "upserted": 1960,
-        "pages": 14,
-        "unavailablePages": 0,
+        "records": 2268,
+        "upserted": 2268,
+        "pages": 16,
+        "unavailablePages": 1,
         "startDate": "2026-01-06",
         "endDate": "2026-12-25"
       },
@@ -282,9 +282,9 @@
     "social_population": {
       "label": "e-Stat 統計ダッシュボード（社会・人口統計体系）",
       "status": "ok",
-      "startedAt": "2026-11-30T22:22:16.168041+00:00",
-      "finishedAt": "2026-11-30T22:22:41.367374+00:00",
-      "durationSeconds": 25.2,
+      "startedAt": "2027-01-01T14:12:46.304669+00:00",
+      "finishedAt": "2027-01-01T14:13:05.811484+00:00",
+      "durationSeconds": 19.51,
       "metrics": {
         "records": 1741,
         "municipalities": 1741,
@@ -296,24 +296,24 @@
     "retail_prices_city": {
       "label": "総務省統計局 小売物価統計調査（動向編）都市別小売価格",
       "status": "ok",
-      "startedAt": "2026-11-30T22:22:41.439030+00:00",
-      "finishedAt": "2026-11-30T22:24:01.157155+00:00",
-      "durationSeconds": 79.72,
+      "startedAt": "2027-01-01T14:13:05.881171+00:00",
+      "finishedAt": "2027-01-01T14:14:18.866985+00:00",
+      "durationSeconds": 72.99,
       "metrics": {
-        "records": 288607,
-        "months": 322,
+        "records": 289660,
+        "months": 323,
         "cities": 90,
         "items": 13,
-        "latestMonth": "2026-10"
+        "latestMonth": "2026-11"
       },
-      "previousRecordCount": 287554
+      "previousRecordCount": 288607
     },
     "housing_land_2023": {
       "label": "総務省統計局 令和5年住宅・土地統計調査（確報）",
       "status": "ok",
-      "startedAt": "2026-11-30T22:22:08.000564+00:00",
-      "finishedAt": "2026-11-30T22:22:16.104383+00:00",
-      "durationSeconds": 8.1,
+      "startedAt": "2027-01-01T14:12:36.973715+00:00",
+      "finishedAt": "2027-01-01T14:12:46.243365+00:00",
+      "durationSeconds": 9.27,
       "metrics": {
         "records": 1059,
         "municipalities": 1059,
@@ -357,31 +357,32 @@
     "kawasaki_procurement": {
       "label": "川崎市 入札情報・落札結果",
       "status": "ok",
-      "startedAt": "2026-12-31T11:46:03.771088+00:00",
-      "finishedAt": "2026-12-31T11:47:27.345306+00:00",
-      "durationSeconds": 83.57,
+      "startedAt": "2027-01-01T13:54:31.557549+00:00",
+      "finishedAt": "2027-01-01T13:55:50.895139+00:00",
+      "durationSeconds": 79.34,
       "metrics": {
         "records": 304,
         "upserted": 304,
         "requests": 0,
         "trafficRecords": 131,
         "hospitalRecords": 173,
-        "epcUnavailable": 1,
+        "epcUnavailable": 2,
         "epcErrors": [
-          "2026: HTTP 404 from official EPC search link"
+          "2026: HTTP 404 from official EPC search link",
+          "2027: HTTP 404 from official EPC search link"
         ],
-        "years": 1,
+        "years": 2,
         "startYear": 2026,
-        "endYear": 2026
+        "endYear": 2027
       },
       "previousRecordCount": 304
     },
     "sendai_procurement": {
       "label": "仙台市 入札・契約結果 / 本庁契約課発注情報",
       "status": "ok",
-      "startedAt": "2026-12-31T11:47:28.164400+00:00",
-      "finishedAt": "2026-12-31T11:49:39.156814+00:00",
-      "durationSeconds": 130.99,
+      "startedAt": "2027-01-01T13:55:51.522875+00:00",
+      "finishedAt": "2027-01-01T13:57:17.581322+00:00",
+      "durationSeconds": 86.06,
       "metrics": {
         "records": 2281,
         "upserted": 2281,
@@ -391,7 +392,7 @@
         "startYear": 2026,
         "endYear": 2026
       },
-      "previousRecordCount": 2090
+      "previousRecordCount": 2281
     },
     "wikipedia_topics": {
       "label": "Wikimedia Analytics API 日本語版Wikipedia Pageviews",
@@ -413,23 +414,23 @@
     "shokuba": {
       "label": "厚生労働省 しょくばらぼ",
       "status": "ok",
-      "startedAt": "2026-12-31T11:51:40.410488+00:00",
-      "finishedAt": "2026-12-31T11:52:05.740609+00:00",
-      "durationSeconds": 25.33,
+      "startedAt": "2027-01-01T13:59:18.681997+00:00",
+      "finishedAt": "2027-01-01T13:59:48.004727+00:00",
+      "durationSeconds": 29.32,
       "metrics": {
         "records": 158436,
         "usableCompanies": 23353,
-        "sourceDate": "2026-12-31",
-        "sha256": "2b675aafe52ad6839b2feaaec2ab578bf4cbb743feb2ba5ef4180a93fb163500"
+        "sourceDate": "2027-01-01",
+        "sha256": "6956a98fcac4f5f32284eb58c640df344e2019cef45491ab41010ec528c87976"
       },
       "previousRecordCount": 158436
     },
     "ipss_population": {
       "label": "社人研 地域別将来推計人口（2023年推計）",
       "status": "ok",
-      "startedAt": "2026-11-30T22:24:01.332458+00:00",
-      "finishedAt": "2026-11-30T22:24:02.888075+00:00",
-      "durationSeconds": 1.56,
+      "startedAt": "2027-01-01T14:14:19.033164+00:00",
+      "finishedAt": "2027-01-01T14:14:20.365503+00:00",
+      "durationSeconds": 1.33,
       "metrics": {
         "records": 1884,
         "geocoded": 1708
@@ -439,74 +440,74 @@
     "gbiz_subsidy": {
       "label": "Gビズインフォ subsidy",
       "status": "ok",
-      "startedAt": "2026-11-30T22:09:05.076789+00:00",
-      "finishedAt": "2026-11-30T22:09:15.110747+00:00",
-      "durationSeconds": 10.03,
+      "startedAt": "2027-01-01T13:59:48.243706+00:00",
+      "finishedAt": "2027-01-01T13:59:53.599419+00:00",
+      "durationSeconds": 5.36,
       "metrics": {
-        "records": 545865,
-        "sourceDate": "20261201"
+        "records": 545864,
+        "sourceDate": "20270101"
       },
       "previousRecordCount": 545865
     },
     "gbiz_patent": {
       "label": "Gビズインフォ patent",
       "status": "ok",
-      "startedAt": "2026-11-30T22:09:15.313548+00:00",
-      "finishedAt": "2026-11-30T22:09:50.619186+00:00",
-      "durationSeconds": 35.31,
+      "startedAt": "2027-01-01T13:59:53.792071+00:00",
+      "finishedAt": "2027-01-01T14:00:22.670737+00:00",
+      "durationSeconds": 28.88,
       "metrics": {
         "records": 4600382,
-        "sourceDate": "20261201"
+        "sourceDate": "20270101"
       },
       "previousRecordCount": 4600382
     },
     "lodging_statistics": {
       "label": "観光庁 宿泊旅行統計調査",
       "status": "ok",
-      "startedAt": "2026-11-30T22:12:53.697878+00:00",
-      "finishedAt": "2026-11-30T22:13:01.097488+00:00",
-      "durationSeconds": 7.4,
+      "startedAt": "2027-01-01T14:03:24.265981+00:00",
+      "finishedAt": "2027-01-01T14:03:24.983130+00:00",
+      "durationSeconds": 0.72,
       "metrics": {
-        "records": 9072,
+        "records": 9120,
         "areas": 48,
-        "latestMonth": "2026-09"
+        "latestMonth": "2026-10"
       },
-      "previousRecordCount": 9024
+      "previousRecordCount": 9072
     },
     "jma_weather": {
       "label": "気象庁 過去の気象データ",
       "status": "ok",
-      "startedAt": "2026-11-30T22:13:30.693134+00:00",
-      "finishedAt": "2026-11-30T22:22:07.320238+00:00",
-      "durationSeconds": 516.63,
+      "startedAt": "2027-01-01T14:03:56.624348+00:00",
+      "finishedAt": "2027-01-01T14:12:36.282573+00:00",
+      "durationSeconds": 519.66,
       "metrics": {
-        "records": 654574,
+        "records": 655860,
         "stations": 1286,
         "mappedStations": 1286,
-        "latestDay": "2026-11-30"
+        "latestDay": "2026-12-31"
       },
-      "previousRecordCount": 653288
+      "previousRecordCount": 654574
     },
     "public_transport": {
       "label": "国土交通省・総務省 公共交通",
       "status": "ok",
-      "startedAt": "2026-11-30T22:13:01.493389+00:00",
-      "finishedAt": "2026-11-30T22:13:11.698646+00:00",
-      "durationSeconds": 10.21,
+      "startedAt": "2027-01-01T14:03:25.367230+00:00",
+      "finishedAt": "2027-01-01T14:03:35.763470+00:00",
+      "durationSeconds": 10.4,
       "metrics": {
         "records": 12458,
         "stations": 10424,
         "areas": 1965,
-        "latestMonth": "2026-06"
+        "latestMonth": "2026-08"
       },
       "previousRecordCount": 12458
     },
     "agriculture_output": {
       "label": "農林水産省 市町村別農業産出額（推計）",
       "status": "ok",
-      "startedAt": "2026-11-30T22:13:16.345461+00:00",
-      "finishedAt": "2026-11-30T22:13:24.531939+00:00",
-      "durationSeconds": 8.19,
+      "startedAt": "2027-01-01T14:03:40.326808+00:00",
+      "finishedAt": "2027-01-01T14:03:50.647956+00:00",
+      "durationSeconds": 10.32,
       "metrics": {
         "records": 1719,
         "sourceRows": 120330,
