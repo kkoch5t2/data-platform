@@ -647,6 +647,12 @@ async function checkTopics(page,label,failures) {
           [...document.querySelectorAll('[id^="hazard-status-"]')].every(el=>el.dataset.state!=='loading'),
           null,{timeout:20000}).catch(()=>{});
 
+        // Selecting a prefecture above downloads its whole history file (several MB,
+        // uncached right after a deploy). Let it finish; text still there fails below.
+        if(route==='/realestate/')await page.waitForFunction(()=>
+          !/読み込み中/.test(document.getElementById('trade-history-status')?.textContent||''),
+          null,{timeout:30000}).catch(()=>{});
+
         // Offscreen lazy images have dimensions before their request starts. Load them
         // before judging the decoded result; genuine 404/decoding errors still fail.
         await page.evaluate(async()=>{
